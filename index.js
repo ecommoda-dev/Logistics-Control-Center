@@ -1,5 +1,5 @@
-// EcomModa — Logistics Control Center (v1.1.1)
-// skills: worker-builder v3.8.0 · dashboard-builder v2.1.0 · order-lifecycle v1.1.0 · constants v3.1.0 — 24-09-2026
+// EcomModa — Logistics Control Center (v1.2.0)
+// skills: worker-builder v3.8.0 · dashboard-builder v2.1.0 · order-lifecycle v1.1.0 · constants v6.5.0 · graphql-helper v3.4.0 — 27-12-2026
 //
 // داشبورد مسئول الشحن — إحصائيات وتفاصيل حالات الأوردرات من بداية تشغيل
 // المتجر (STORE_START_DATE) وحتى النهارده. قراءة فقط: مفيش أي mutation على
@@ -13,13 +13,13 @@
 // §CONSTANTS
 // ══════════════════════════════════════════════════════════════
 const TOOL_NAME      = 'logistics_control_center';   // مسجّلة في ecommoda-constants §7 — types: login · logout
-const WORKER_VERSION = 'v1.1.3';
+const WORKER_VERSION = 'v1.2.0';
 
 // ⬅️ ارفعه مع أي تغيير في قائمة حقول ORDER_QUERY أو في شكل الصف اللي بيترجع.
 //    من غير الرفع، الفترات المتكاشة بترجع صفوف من غير الحقول الجديدة والمربعات تطلع صفر.
 const CACHE_VERSION  = 'v1';
 
-const API_VERSION    = '2026-01';        // صريح دايمًا — أبدًا "latest"
+const API_VERSION    = '2026-10';        // صريح دايمًا — أبدًا "latest"
 
 // ⬅️ تاريخ بداية تشغيل المتجر (قرار أحمد 30-08-2026). أي فترة أو طلب بيوصل
 // بتاريخ "من" أقدم من كده بيتقصّ عليه هنا — قبل أي نداء لشوبيفاي. مفيش بيانات
