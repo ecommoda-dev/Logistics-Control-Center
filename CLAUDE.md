@@ -238,6 +238,10 @@ headless (بدون Worker منشور، حالة دخول مموّهة في ال�
 
 ---
 
+## 🟡 تعديل 27-12-2026 — ترقية Shopify Admin API 2026-01 → 2026-10 (`index.js` v1.2.0)
+
+`API_VERSION` بس (و`diag` بيطبعها لوحده). `GetOrders` و`diag` اتأكدوا على schema 2026-10 بلا تعديل. `CACHE_VERSION` فضلت `v1` — قايمة الحقول ما اتغيّرتش. على 2026-10 الأوردر الملغي قبل الشحن بيرجع `FULFILLMENT_NOT_REQUIRED` — `classifyOrder` بيقارن بـ `FULFILLED` بس فبيروح `LOST_CANCELLED` صح، مفيش تعديل. `MIN_WORKER_VERSION` في الواجهة فضلت `1.1.2`.
+
 ## 🔴 تعديل 24-09-2026 — `check-log-values.mjs` المصلَّح + الطبقة ٥ (الحارس الديناميكي) (`index.js` v1.1.3)
 
 طلب صريح من صاحب الأداة، تنفيذًا لـ `ecommoda-worker-builder` Step 7-ج، على Worker
@@ -875,9 +879,10 @@ diag · get_config
 | ecommoda-html-builder | v6.1.0 |
 | ecommoda-dashboard-builder | v3.0.0 |
 | ecommoda-order-lifecycle | v1.1.0 |
-| ecommoda-constants | v3.1.0 |
+| ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
+| shopify-graphql-helper | v3.4.0 (بنود ترقية 2026-10 فقط §1B — باقي البنود ماتراجعتش) |
 
-آخر مطابقة: 24-09-2026 · `index.js` v1.1.3 · `index.html` v1.15.0
+آخر مطابقة: 27-12-2026 · `index.js` v1.2.0 (ترقية Shopify Admin API 2026-01 → 2026-10) · `index.html` v1.15.0
 
 > ✅ **البصمة اتحدّثت بمراجعة كاملة 01-09-2026** — الجرد الكامل للبنود الفايتة
 > ونتيجة كل واحد في قسم "مراجعة كاملة 01-09-2026" فوق. `index.js` ما اتغيّرش في
@@ -907,6 +912,6 @@ diag · get_config
 `| Logistics Control Center | logistics_control_center | login · logout |`).
 التسجيل ده على المهارة مش على الريبو — يتعمل مع نقل بند حارس الشهر في نفس الجلسة.
 
-آخر تحديث: 02-09-2026
+آخر تحديث: 27-12-2026
 
 </div>
