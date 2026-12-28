@@ -33,7 +33,7 @@
 | `TOOL_NAME` (D1) | `logistics_control_center` |
 | قيم `type` | `login` · `logout` **فقط** |
 | `TOOL_VERSION` (HTML) | `v1.15.0` |
-| `WORKER_VERSION` | `v1.1.2` |
+| `WORKER_VERSION` | `v1.3.0` |
 | `CACHE_VERSION` | `v1` |
 | `STORE_START_DATE` | `2026-05-01` — معرّفة في `index.js` **و** `index.html`، لازم تتطابق |
 | ربط D1 | `DB` → `ecommoda-dev-logs` |
@@ -237,6 +237,16 @@ headless (بدون Worker منشور، حالة دخول مموّهة في ال�
 | اسم تاب "المناطق" | 🔴 **"المحافظات"** (🗺️ → 🏛️) | طلب صريح. ⚠️ **"المنطقة" (`custom.zone`) لسه بُعد مستقل جوّه التاب** بدونات "توزيع المناطق" وجدول "أداء المناطق". وتصادف إن `zoneLabel('Other_Regions')` = **"محافظات"** — نفس كلمة اسم التاب وبُعد مختلف تمامًا. اتضاف بند صريح في "حدود معروفة" في مودال About عشان اللبس ده يتقال بدل ما يتخمّن. |
 
 ---
+
+## 🟡 تعديل 28-12-2026 — اللحاق بـ `ecommoda-worker-builder` v4.6.1 (`index.js` v1.3.0)
+
+- `check-log-values.mjs` → النسخة القانونية v3.2 (exit 0 — `login`/`logout` بس، `log-values.json` ما اتغيّرش).
+- حارس `WORKER_SECRET` الغايب قبل فحص الـ Bearer (Step 8) — سر غايب = `500` بدل ما `Bearer undefined` يعدّي.
+- `getAccessToken` بـ `OAUTH_MAX_ATTEMPTS = 3` (⑯ ②): إعادة على فشل الشبكة و429/5xx بس، ونفس الرسايل و`step: 'oauth'`.
+- `shopifyGQL` بيلتقط `extensions.cost` (⑮)، و`diag` فيه ٤ سطور جديدة بنفس الشكل `{ name, ok, info }`: «تطبيق شوبيفاي (Custom App)» · «شوبيفاي API version» (المطلوب · الفعلي من هيدر `X-Shopify-API-Version`، نفس ثابت `API_VERSION`) · `throttleStatus` · `actualQueryCost` (الاتنين الأخيرين معلومة بـ `ok: true` زي سطر المتغيرات، عشان الواجهة بتعرض `c.ok ? ✅ : ❌`).
+- `get_logs` و`get_access_logs`: حراسة `parseInt` (`Number.isFinite` + clamp، نفس الافتراضي 100 والحد 100) + `sortBy`/`sortDir` بقايمة بيضاء (`orderByClause`)؛ من غيرهم الترتيب `timestamp DESC, id DESC` زي الأول.
+- `get_logs_export` و`get_access_logs_export` بيرجّعوا كمان `cap` و`total` و`truncated` (حقول مضافة — `entries` زي ما هي).
+- `MIN_WORKER_VERSION` في الواجهة فضلت `1.1.2` (حد أدنى `>=`، والواجهة مابتقراش أي حقل جديد).
 
 ## 🟡 تعديل 27-12-2026 — ترقية Shopify Admin API 2026-01 → 2026-10 (`index.js` v1.2.0)
 
@@ -717,6 +727,9 @@ oldestChunkUpdate()     → طزاجة الفترة = أقدم شهر فيها
 get_data (POST)   · get_meta (GET)   · clear_cache (POST)
 get_access_logs · get_access_logs_count · get_access_logs_export   (GET — لا تاب بيقراهم في الواجهة، اتلغى 30-08-2026)
 get_logs        · get_logs_count        · get_logs_export          (GET — قياسية، بترجع فاضية هنا)
+  get_logs / get_access_logs: limit (1–100، افتراضي 100) · offset · sortBy (date|time|employee|orderName|machine|result) · sortDir (asc|desc)
+                              — قيمة برّه القايمة = الافتراضي `timestamp DESC, id DESC` (v1.3.0)
+  *_export: { entries, cap: 2000, total, truncated } (v1.3.0)
 check_employee · register_pin · verify_employee · log_logout · get_employees
 diag · get_config
 ```
@@ -875,14 +888,14 @@ diag · get_config
 
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
-| ecommoda-worker-builder | v3.8.0 |
+| ecommoda-worker-builder | v4.6.1 |
 | ecommoda-html-builder | v6.1.0 |
 | ecommoda-dashboard-builder | v3.0.0 |
 | ecommoda-order-lifecycle | v1.1.0 |
 | ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
 | shopify-graphql-helper | v3.4.0 (بنود ترقية 2026-10 فقط §1B — باقي البنود ماتراجعتش) |
 
-آخر مطابقة: 27-12-2026 · `index.js` v1.2.0 (ترقية Shopify Admin API 2026-01 → 2026-10) · `index.html` v1.15.0
+آخر مطابقة: 28-12-2026 · `index.js` v1.3.0 (اللحاق بـ worker-builder v4.6.1) · `index.html` v1.15.0
 
 > ✅ **البصمة اتحدّثت بمراجعة كاملة 01-09-2026** — الجرد الكامل للبنود الفايتة
 > ونتيجة كل واحد في قسم "مراجعة كاملة 01-09-2026" فوق. `index.js` ما اتغيّرش في
@@ -912,6 +925,6 @@ diag · get_config
 `| Logistics Control Center | logistics_control_center | login · logout |`).
 التسجيل ده على المهارة مش على الريبو — يتعمل مع نقل بند حارس الشهر في نفس الجلسة.
 
-آخر تحديث: 27-12-2026
+آخر تحديث: 28-12-2026 — `index.js` v1.3.0 · اللحاق بـ worker-builder v4.6.1: حارس السر · retry للـ OAuth · سطور التطبيق والإصدار والتكلفة في diag · ترتيب server-side وحراسة parseInt في السجل
 
 </div>
