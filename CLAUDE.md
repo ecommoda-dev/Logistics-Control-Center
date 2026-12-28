@@ -2,7 +2,7 @@
 
 # Logistics-Control-Center — سياق الأداة
 
-![version](https://img.shields.io/badge/version-v1.15.0-blue)
+![version](https://img.shields.io/badge/version-v1.16.0-blue)
 
 > الملف ده بيتحمّل تلقائيًا في أي جلسة على الريبو ده. القواعد المشتركة في السكيلز —
 > هنا سياق الأداة دي بس.
@@ -32,7 +32,7 @@
 | الواجهة | `https://ecommoda-dev.github.io/Logistics-Control-Center/` |
 | `TOOL_NAME` (D1) | `logistics_control_center` |
 | قيم `type` | `login` · `logout` **فقط** |
-| `TOOL_VERSION` (HTML) | `v1.15.0` |
+| `TOOL_VERSION` (HTML) | `v1.16.0` |
 | `WORKER_VERSION` | `v1.3.0` |
 | `CACHE_VERSION` | `v1` |
 | `STORE_START_DATE` | `2026-05-01` — معرّفة في `index.js` **و** `index.html`، لازم تتطابق |
@@ -237,6 +237,31 @@ headless (بدون Worker منشور، حالة دخول مموّهة في ال�
 | اسم تاب "المناطق" | 🔴 **"المحافظات"** (🗺️ → 🏛️) | طلب صريح. ⚠️ **"المنطقة" (`custom.zone`) لسه بُعد مستقل جوّه التاب** بدونات "توزيع المناطق" وجدول "أداء المناطق". وتصادف إن `zoneLabel('Other_Regions')` = **"محافظات"** — نفس كلمة اسم التاب وبُعد مختلف تمامًا. اتضاف بند صريح في "حدود معروفة" في مودال About عشان اللبس ده يتقال بدل ما يتخمّن. |
 
 ---
+
+## 🟡 تعديل 28-12-2026 (ب) — اللحاق بـ `ecommoda-html-builder` v6.1.0 → v10.7.0 (`index.html` v1.16.0)
+
+واجهة بحتة: صفر تعديل في `index.js` · صفر `CACHE_VERSION` · `MIN_WORKER_VERSION` زي ما هو (`1.1.2`).
+
+| الإصدار | البند | النتيجة |
+|---|---|---|
+| v6.2.0 🟡 | صفر `#hex` خارج `:root` + ١١ توكن (#35) · الأسماء الوهمية `--font`/`--mono` (#36) | **اتطبّق** — كل القيم الحرفية بقت توكنز (+ توكنين محليين `--row-uncl-hover`/`--row-warn-hover`)، والاسمين بقوا `--font-body`/`--font-mono`. صفر تغيير بصري |
+| v6.3.0 🟡 | خط ولون الرسوم من التوكنز + chips المحور الفئوي (#37) | **اتطبّق** — `Chart.defaults` مرة واحدة، صفر `font` في `ticks`، رسم «توزيع الأوردرات لأعلى ١٥ محافظة» بـ chips (`chipCanvasIn`). الأفقيين (نسبة التسليم · الأسباب) نص عادي — مسموح في §7 |
+| v6.6.0 · v7.0.0 🔴 | أنواع التوست الأربعة (#41) | **اتطبّق** — `.toast-warning`، والنداءين بـ `'warn'` + تحذيرات التصدير بقوا `'warning'` (`.toast-warn` فضل اسم بديل) |
+| v7.0.0 🔴 | التوقيت بإزاحة ثابتة | **اتطبّق** مع v9.0.0 تحت |
+| v7.0.0 🟡 | `esc()` · مهلة `apiRequest` | `esc` موجودة · **المهلة اتطبّقت** (`API_TIMEOUT_MS = 90000` + `AbortController`، نفس رسايل الأخطاء و`err.step`) |
+| v7.0.0 🔴 | ترتيب client-side مع صفحات server | **مش منطبق** — الصفوف كلها محمّلة، الترتيب قبل التقسيم (الجرد بيمسك `get_logs_count` في About بس) |
+| v7.0.0 🔴 | Step 3C (٤ حالات · التصدير) | **مش منطبق** — قراءة فقط، التصدير صفوف بيانات مش نتايج عمليات |
+| v8.0.0 🔴 | سقف `max-height` على `.tbl-body-wrap` | **مش منطبق** — `max-height: 0` في `.collapsed` بس، والسكرول في `.tbl-scroll` |
+| v8.1.0–v8.6.0 · v10.5.0 · v10.6.0 🟡 | فلاتر رأس العمود · سحب العرض · `EcoTable` | **مؤجّل بمانع** — شوف «بصمة المهارات» تحت |
+| v8.1.0 🟡 | الرمادي الباهت (#48) | **اتطبّق** — `--text-secondary`/`--text-muted` = `#4b5563` |
+| v8.3.0 🟡 | الخروج التلقائي 60 د + خروج يدوي بلا `confirm` (#52) | **اتطبّق** (§IDLE-JS + `performLogout` بنفس كتلة التصفير القديمة) |
+| v9.0.0 🔴 | `toCairo`/`cairoNow` → `cairoParts` · `dayOf` | **اتطبّق** — بلوك §13 بالحرف، `formatDate*` على `cairoParts`، `visibleRows` = `cairoDateStr(new Date(iso))`، الفترات السريعة ومربعات الشهور على النصوص. ⚠️ الأقسام التاريخية تحت (01-09-2026) بتوصف `cairoDateStr(toCairo(iso))` — دي كانت صح مع `cairoDateStr` القديمة (getUTC* على تاريخ مزاح)؛ **دلوقتي نفس الصيغة = تحويل مرتين** |
+| v10.0.0 🔴 | نافذة الإعدادات (#54) | كان فيها `max-height: 88vh` — **اتظبطت على القالب** (`calc(100dvh - 40px)` + `min-height: 0` على الجسم) |
+| v10.0.0 · v10.1.0 🟡 | فحص النظام الموحّد (#55) · حارس `isConfigured` في `checkWorkerVersion` (#29) | **اتطبّقوا** — `diagRows` بيقرا `name`/`info` بتوع الـ Worker ده، وسطر النسخة/الكاش/الـ Origin فضل تحت العرض، والفحص بقى آخر عنصر في الإعدادات |
+| v10.3.0 · v10.4.0 🟡 | شاشة الدخول (#58 · #59) | **اتطبّق** — JS على القالب بالحرف + تخصيصات الأداة (`activeUserBtn` · `initDefaultMonth`/`probeAndLoad` · توست `logged === false`). مفتاح الاختيار السريع `logistics_control_center_recent_users` |
+| v10.7.0 🟡 | لينك المقاس (#20) | **مش منطبق** — مفيش لينكات SKU |
+
+**فحص:** jsdom بـ Worker وهمي — دخول · موظف موقوف (الرسالة باقية) · التابات الستة بنفس عدد الصفوف قبل/بعد · تصدير ٣١ صف · chips الرسم · فحص النظام · خروج يدوي (صفر `confirm`) وتلقائي — صفر أخطاء. `css-check` ✅ · `js-undef-check`: إنذار واحد كاذب (`afterDraw` method shorthand) · `node --check` ✅.
 
 ## 🟡 تعديل 28-12-2026 — اللحاق بـ `ecommoda-worker-builder` v4.6.1 (`index.js` v1.3.0)
 
@@ -889,13 +914,19 @@ diag · get_config
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
 | ecommoda-worker-builder | v4.6.1 |
-| ecommoda-html-builder | v6.1.0 |
+| ecommoda-html-builder | v10.7.0 |
 | ecommoda-dashboard-builder | v3.0.0 |
 | ecommoda-order-lifecycle | v1.1.0 |
 | ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
 | shopify-graphql-helper | v3.4.0 (بنود ترقية 2026-10 فقط §1B — باقي البنود ماتراجعتش) |
 
-آخر مطابقة: 28-12-2026 · `index.js` v1.3.0 (اللحاق بـ worker-builder v4.6.1) · `index.html` v1.15.0
+آخر مطابقة: 28-12-2026 · `index.js` v1.3.0 (اللحاق بـ worker-builder v4.6.1) · `index.html` v1.16.0 (اللحاق بـ html-builder v10.7.0 — "🟡 تعديل 28-12-2026 (ب)" فوق)
+
+🟡 مؤجّلة بمانع (مش 🔴): **الجداول الأربعة (كل الأوردرات · تحت التجهيز · خرج للشحن · أوردرات المندوب) على `EcoTable`**
+(html-builder v10.5.0 · Standards #47/#51/#60) — شهر واحد ممكن يبقى آلاف الصفوف، و`client` بيرسم كل الصفوف من غير صفحات
+(Standards #61 · حد ~٥٠٠)، و`server` محتاج endpoint صفحات/فلاتر للأوردرات في الـ Worker (`get_data` بيرجّع الشهر كله) = تعديل Worker.
+الجداول القديمة شغّالة زي ما هي (صفحات ١٠٠ صف client-side على الصفوف كلها). إنذار الجرد `H5` على الملف **كاذب**: الترتيب
+client-side على **كل** الصفوف المحمّلة قبل التقسيم لصفحات، و`get_logs_count` موجود في نص About بس (مفيش تاب سجل).
 
 > ✅ **البصمة اتحدّثت بمراجعة كاملة 01-09-2026** — الجرد الكامل للبنود الفايتة
 > ونتيجة كل واحد في قسم "مراجعة كاملة 01-09-2026" فوق. `index.js` ما اتغيّرش في
@@ -925,6 +956,6 @@ diag · get_config
 `| Logistics Control Center | logistics_control_center | login · logout |`).
 التسجيل ده على المهارة مش على الريبو — يتعمل مع نقل بند حارس الشهر في نفس الجلسة.
 
-آخر تحديث: 28-12-2026 — `index.js` v1.3.0 · اللحاق بـ worker-builder v4.6.1: حارس السر · retry للـ OAuth · سطور التطبيق والإصدار والتكلفة في diag · ترتيب server-side وحراسة parseInt في السجل
+آخر تحديث: 28-12-2026 — `index.html` v1.16.0 · اللحاق بـ html-builder v10.7.0 (التوقيت §13 · الإعدادات #54 · الفحص #55 · الدخول #58/#59 · الخروج التلقائي #52 · التوكنز #35/#48 · خط الرسوم #37) — و`index.js` v1.3.0 · اللحاق بـ worker-builder v4.6.1
 
 </div>
