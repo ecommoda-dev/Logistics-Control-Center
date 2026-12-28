@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Logistics Control Center — EcomModa</title>
-<!-- skills: html-builder v2.1.0 · dashboard-builder v2.1.0 · order-lifecycle v1.1.0 · constants v1.2.0 — 31-08-2026 -->
+<!-- skills: html-builder v10.7.0 · dashboard-builder v3.0.0 · order-lifecycle v1.1.0 · constants v1.2.0 — 28-12-2026 -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -23,8 +23,9 @@
   --border:         #e5e7eb;
   --border-strong:  #d1d5db;
   --text-primary:   #111827;
-  --text-secondary: #6b7280;
-  --text-muted:     #6b7280;
+  --text-secondary: #4b5563;   /* Standards #48 — الرمادي الباهت القديم اتشال على مستوى التوكن */
+  --text-muted:     #4b5563;
+  --text-mid:       #374151;
   --accent:         #2563eb;
   --accent-light:   #eff6ff;
   --accent-dark:    #1d4ed8;
@@ -40,6 +41,22 @@
   --purple:         #7c3aed;
   --purple-light:   #f5f3ff;
   --purple-border:  #c4b5fd;
+
+  /* Extras — design-system.md (html-builder v6.2.0 · Standards #35): صفر #hex حرفي خارج :root */
+  --surface-hover:      #f0f4f8;   /* hover أي صف/هيدر قابل للضغط */
+  --neutral-dark:       #1a1d27;   /* توست محايد */
+  --on-accent:          #ffffff;   /* أي نص فوق خلفية لون مصمت */
+  --accent-border:      #bfdbfe;   /* إطار العناصر الزرقاء الفاتحة (بادج النسخة · chips) */
+  --accent-hover:       #dbeafe;   /* خلفية hover للعناصر الزرقاء الفاتحة */
+  --accent-hover-border:#93c5fd;
+  --green-dark:         #15803d;   /* نص أخضر فوق خلفية فاتحة */
+  --red-dark:           #b91c1c;   /* hover الزرار الأحمر */
+  --amber-dark:         #92400e;   /* نص كهرماني فوق خلفية فاتحة */
+  --purple-dark:        #4c1d95;   /* نص بنفسجي فوق خلفية فاتحة */
+  /* ── توكنز محلية للأداة دي — قيم مش في design-system.md (hover صفوف الجدول الملوّنة).
+     ⛔ ممنوع تكرارها حرفيًا برّه :root. ── */
+  --row-uncl-hover:     #fde8e8;
+  --row-warn-hover:     #fef3c7;
   --radius:         12px;
   --radius-sm:      8px;
   --shadow:         0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
@@ -47,9 +64,6 @@
   --container-max:  1400px;
   --font-body:      'Noto Sans Arabic', -apple-system, sans-serif;
   --font-mono:      'Noto Sans Arabic', -apple-system, sans-serif;   /* نفس --font-body — IBM Plex Mono أُلغي 19-08-2026 */
-  /* أسماء بديلة مستخدمة في قوالب اللوجن/السجل المنسوخة حرفيًا — نفس القيم */
-  --font:           'Noto Sans Arabic', -apple-system, sans-serif;
-  --mono:           'Noto Sans Arabic', -apple-system, sans-serif;
 }
 
 /* ── Base ───────────────────────────────────────────────────── */
@@ -99,8 +113,8 @@ body {
 .hbtn:hover    { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
 .hbtn:disabled { opacity: .5; cursor: not-allowed; }
 .hbtn.settings-configured { border-color: var(--green); color: var(--green); background: var(--green-light); }
-.hbtn.ver-btn { border-color: #bfdbfe; color: #1d4ed8; background: #eff6ff; font-family: var(--font-mono); font-weight: 700; }
-.hbtn.ver-btn:hover { background: #dbeafe; border-color: #93c5fd; color: #1d4ed8; }
+.hbtn.ver-btn { border-color: var(--accent-border); color: var(--accent-dark); background: var(--accent-light); font-family: var(--font-mono); font-weight: 700; }
+.hbtn.ver-btn:hover { background: var(--accent-hover); border-color: var(--accent-hover-border); color: var(--accent-dark); }
 .hbtn.active-user   { border-color: var(--green); color: var(--green); background: var(--green-light); }
 .hbtn.active-user:hover { border-color: var(--red); color: var(--red); background: var(--red-light); }
 .hbtn .ico { display: inline-block; }
@@ -121,7 +135,7 @@ body {
   display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
 }
 .main-tab-btn:hover  { background: var(--surface-2); color: var(--text-primary); }
-.main-tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 2px 8px rgba(37,99,235,.25); }
+.main-tab-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: 0 2px 8px rgba(37,99,235,.25); }
 .sticky-header-wrap.stuck .main-tabs-bar { max-height: 0 !important; opacity: 0; padding: 0; margin-bottom: 0; border-width: 0; }
 .tab-panel        { display: none; }
 .tab-panel.active { display: block; }
@@ -154,7 +168,8 @@ body {
 /* ── Settings Modal ─────────────────────────────────────────── */
 .settings-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 600; display: none; align-items: center; justify-content: center; padding: 20px; }
 .settings-overlay.open { display: flex; }
-.settings-modal { background: var(--surface); border-radius: var(--radius); width: 100%; max-width: 460px; box-shadow: 0 20px 60px rgba(0,0,0,.18); animation: modalIn .2s ease; overflow: hidden; max-height: 88vh; display: flex; flex-direction: column; }
+/* الارتفاع محدود بالشاشة: الهيدر والفوتر ثابتين والجسم بس هو اللي بيتمرر (modals-patterns.md § 1 — Standards #54) */
+.settings-modal { background: var(--surface); border-radius: var(--radius); width: 100%; max-width: 460px; box-shadow: 0 20px 60px rgba(0,0,0,.18); animation: modalIn .2s ease; overflow: hidden; display: flex; flex-direction: column; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
 @keyframes modalIn { from { transform: scale(.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .settings-modal-hdr { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 700; flex-shrink: 0; }
 .modal-close-x {
@@ -162,8 +177,9 @@ body {
   font-size: 14px; font-weight: 700; line-height: 1; padding: 4px 11px; border-radius: var(--radius-sm);
   font-family: inherit; cursor: pointer; transition: all .15s;
 }
-.modal-close-x:hover { background: var(--red); color: #fff; border-color: var(--red); }
-.settings-modal-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; flex: 1; }
+.modal-close-x:hover { background: var(--red); color: var(--on-accent); border-color: var(--red); }
+.settings-modal-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.settings-modal-body > * { flex-shrink: 0; }
 .settings-field  { display: flex; flex-direction: column; gap: 5px; }
 .settings-label  { font-size: 10px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .5px; }
 .settings-input  {
@@ -175,14 +191,30 @@ body {
 .settings-modal-ftr { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end; flex-shrink: 0; }
 .btn-modal-cancel { padding: 8px 14px; background: transparent; color: var(--text-secondary); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-family: inherit; font-size: 12px; cursor: pointer; }
 .btn-modal-cancel:hover { color: var(--text-primary); }
-.btn-modal-save { padding: 8px 18px; background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s; }
+.btn-modal-save { padding: 8px 18px; background: var(--accent); color: var(--on-accent); border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s; }
 .btn-modal-save:hover { background: var(--accent-dark); }
 .btn { padding: 7px 13px; border-radius: var(--radius-sm); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text-secondary); transition: all .15s; }
 .btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
 .btn-outline.btn-sm { padding: 6px 11px; font-size: 11.5px; }
-.diag-line { display: flex; gap: 6px; align-items: flex-start; padding: 3px 0; }
-.diag-line .dl-ico { flex-shrink: 0; }
-.diag-line .dl-info { color: var(--text-muted); font-size: 11px; word-break: break-word; }
+/* ── فحص النظام — جوّه نافذة الإعدادات (modals-patterns.md § 1ب) ── */
+.diag-field { border-top: 1.5px solid var(--border); padding-top: 12px; }
+.btn-diag { padding: 9px 14px; background: var(--accent-light); color: var(--accent); border: 1.5px solid var(--accent-border); border-radius: var(--radius-sm); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s; }
+.btn-diag:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover-border); }
+.btn-diag:disabled { opacity: .5; cursor: not-allowed; }
+.diag-result { display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.7; }
+.diag-result:empty { display: none; }
+.diag-summary { padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface-2); font-weight: 700; }
+.diag-summary.ok   { background: var(--green-light); border-color: var(--green-border); }
+.diag-summary.warn { background: var(--amber-light); border-color: var(--amber-border); }
+.diag-summary.fail { background: var(--red-light);   border-color: var(--red-border); }
+.diag-row { padding: 2px 8px; border-radius: var(--radius-sm); overflow-wrap: anywhere; }
+.diag-row.fail { background: var(--red-light); }
+.diag-row.warn { background: var(--amber-light); }
+.diag-row summary { cursor: pointer; }
+.diag-val { unicode-bidi: isolate; }
+.diag-long { max-height: 180px; overflow-y: auto; margin-top: 4px; padding: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.diag-long[dir="ltr"] { text-align: left; }
+
 
 /* ── Modal Shell — About / Changelog ────────────────────────── */
 .eco-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 600; display: none; align-items: center; justify-content: center; padding: 20px; }
@@ -198,16 +230,16 @@ body {
 /* Changelog */
 .cl-version-block { margin-bottom: 4px; }
 .cl-version-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.cl-ver-badge { font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 5px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; direction: ltr; }
+.cl-ver-badge { font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 5px; background: var(--accent-light); color: var(--accent-dark); border: 1px solid var(--accent-border); direction: ltr; }
 .cl-ver-badge.old { background: var(--surface-2); color: var(--text-secondary); border-color: var(--border-strong); }
 .cl-ver-date { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); direction: ltr; }
 .cl-items { list-style: none; display: flex; flex-direction: column; gap: 5px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
 .cl-version-block:last-child .cl-items { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
 .cl-item { display: flex; gap: 8px; font-size: 13px; align-items: flex-start; }
 .cl-tag  { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; align-self: flex-start; margin-top: 2px; }
-.cl-tag.new    { background: #f0fdf4; color: #15803d; }
-.cl-tag.fix    { background: #fef2f2; color: #dc2626; }
-.cl-tag.change { background: #fffbeb; color: #92400e; }
+.cl-tag.new    { background: var(--green-light); color: var(--green-dark); }
+.cl-tag.fix    { background: var(--red-light); color: var(--red); }
+.cl-tag.change { background: var(--amber-light); color: var(--amber-dark); }
 
 /* About */
 .about-sec { border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 10px; overflow: hidden; }
@@ -221,32 +253,53 @@ body {
 
 /* ── Toast ──────────────────────────────────────────────────── */
 .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
-.toast { padding: 10px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.2); animation: toastIn .3s ease; max-width: 340px; }
+.toast { padding: 10px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; color: var(--on-accent); box-shadow: 0 4px 12px rgba(0,0,0,.2); animation: toastIn .3s ease; max-width: 340px; }
 @keyframes toastIn { from { transform: translateX(100%); opacity: 0; } to { transform: none; opacity: 1; } }
 .toast-success { background: var(--green); }
 .toast-error   { background: var(--red); }
+.toast-warning { background: var(--amber); }
+.toast-neutral { background: var(--neutral-dark); }
+/* اسم بديل قديم (Standards #41) — الأداة دلوقتي بتنادي 'warning' */
 .toast-warn    { background: var(--amber); }
-.toast-neutral { background: #1a1d27; }
 
 /* ── Login Screen ───────────────────────────────────────────── */
 .login-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 500; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .login-overlay.hidden { display: none; }
 .login-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 22px 70px rgba(0,0,0,.22); width: 100%; max-width: 420px; padding: 28px 26px 24px; position: relative; animation: loginIn .18s ease; }
 @keyframes loginIn { from { transform: translateY(6px) scale(.985); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
-.login-settings-btn { position: absolute; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 8px 12px; border-radius: 9px; border: 1.5px solid; background: var(--surface); font-family: var(--font); font-size: 12px; font-weight: 800; cursor: pointer; transition: all .15s; white-space: nowrap; }
+.login-settings-btn { position: absolute; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 8px 12px; border-radius: 9px; border: 1.5px solid; background: var(--surface); font-family: var(--font-body); font-size: 12px; font-weight: 800; cursor: pointer; transition: all .15s; white-space: nowrap; }
 .login-settings-btn.ready   { border-color: var(--green); color: var(--green); background: var(--green-light); }
 .login-settings-btn.missing { border-color: var(--red);   color: var(--red);   background: var(--red-light); }
 .login-settings-btn:hover   { transform: translateY(-1px); }
-.login-version { position: absolute; top: 58px; left: 17px; font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: .2px; user-select: none; }
+.login-version { position: absolute; top: 58px; left: 17px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--text-muted); letter-spacing: .2px; user-select: none; }
 .login-top { padding-top: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .login-icon  { font-size: 34px; line-height: 1; margin-bottom: 14px; }
 .login-title { font-size: 19px; font-weight: 900; letter-spacing: -.1px; }
-.login-desc  { font-size: 13px; color: var(--text-secondary); font-weight: 600; margin-top: 5px; }
-.login-sub   { min-height: 22px; margin-top: 4px; color: var(--text-muted); font-size: 12px; font-weight: 600; text-align: center; line-height: 1.7; }
+/* سطر إرشاد واحد بس (Standards #58) — .login-desc الثابت اتشال */
+.login-sub   { min-height: 22px; margin-top: 8px; color: var(--text-muted); font-size: 12px; font-weight: 600; text-align: center; line-height: 1.7; }
+/* ── Quick-Pick Chips (06-12-2026 — Standards #58) ───────────
+   آخر 2 موظفين سجّلوا دخول ناجح على الأداة/الجهاز ده — chip بدل فتح
+   القائمة. يظهر في وضع 'employee' فقط، ويختفي بمجرد اختيار اسم. */
+.quick-pick       { display: flex; flex-direction: column; gap: 7px; }
+.quick-pick-label {
+  font-size: 12px; font-weight: 800; color: var(--text-secondary);
+  text-align: right;
+}
+.quick-pick-row   { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.qp-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 999px;
+  background: var(--accent-light); border: 1.5px solid var(--accent-border);
+  color: var(--accent); font-family: var(--font-body); font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: opacity .15s;
+}
+.qp-chip:hover     { opacity: .82; }
+.qp-chip:disabled  { opacity: .5; cursor: not-allowed; }
+
 .login-body  { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
 .login-field { display: flex; flex-direction: column; gap: 7px; }
 .login-field label { display: block; font-size: 11px; font-weight: 800; color: var(--text-secondary); letter-spacing: .3px; }
-.login-field select { width: 100%; height: 58px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--text-primary); font-family: var(--font); font-size: 14px; font-weight: 600; outline: none; padding: 0 14px; transition: border-color .15s, box-shadow .15s; }
+.login-field select { width: 100%; height: 58px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--text-primary); font-family: var(--font-body); font-size: 14px; font-weight: 600; outline: none; padding: 0 14px; transition: border-color .15s, box-shadow .15s; }
 .login-field select:focus    { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.08); }
 .login-field select:disabled { opacity: .68; cursor: not-allowed; background: var(--surface-2); }
 .login-status { min-height: 18px; font-size: 12px; font-weight: 700; color: var(--text-muted); line-height: 1.5; }
@@ -256,9 +309,8 @@ body {
 .pin-zone { display: none; flex-direction: column; gap: 12px; animation: pinZoneIn .16s ease; }
 .pin-zone.visible { display: flex; }
 @keyframes pinZoneIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-.pin-label { font-size: 12px; font-weight: 800; color: var(--text-secondary); text-align: right; margin-top: 2px; }
 .pin-slots { display: flex; justify-content: center; gap: 9px; direction: ltr; }
-.pin-slot { width: 48px; height: 48px; border-radius: 10px; border: 1.5px solid var(--border-strong); background: var(--surface-2); display: grid; place-items: center; font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--accent); transition: all .15s; user-select: none; }
+.pin-slot { width: 48px; height: 48px; border-radius: 10px; border: 1.5px solid var(--border-strong); background: var(--surface-2); display: grid; place-items: center; font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: var(--accent); transition: all .15s; user-select: none; }
 .pin-slot.empty::before  { content: '_'; transform: translateY(-2px); color: var(--accent); opacity: .75; font-size: 18px; }
 .pin-slot.filled         { background: var(--accent-light); border-color: var(--accent); }
 .pin-slot.filled::before { content: '●'; font-size: 17px; transform: translateY(-1px); color: var(--accent); opacity: 1; }
@@ -267,22 +319,44 @@ body {
 .pin-slots.shake { animation: pinShake .34s ease; }
 @keyframes pinShake { 0%,100%{transform:translateX(0)} 22%{transform:translateX(-5px)} 44%{transform:translateX(5px)} 66%{transform:translateX(-3px)} 88%{transform:translateX(3px)} }
 .pin-keypad { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 1px 0 0; }
-.pin-key { min-height: 49px; border-radius: 10px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text-primary); font-family: var(--mono); font-size: 18px; font-weight: 800; cursor: pointer; transition: background .12s, color .12s, border-color .12s, transform .06s; display: flex; align-items: center; justify-content: center; }
+.pin-key { min-height: 49px; border-radius: 10px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text-primary); font-family: var(--font-mono); font-size: 18px; font-weight: 800; cursor: pointer; transition: background .12s, color .12s, border-color .12s, transform .06s; display: flex; align-items: center; justify-content: center; }
 .pin-key:hover:not(:disabled)  { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
 .pin-key:active:not(:disabled) { transform: translateY(1px); }
-.pin-key.utility { color: var(--red); background: var(--red-light); border-color: var(--red-border); font-family: var(--font); font-size: 13px; font-weight: 900; }
-.pin-key.utility:hover:not(:disabled) { background: var(--red); color: #fff; border-color: var(--red); }
+.pin-key.utility { color: var(--red); background: var(--red-light); border-color: var(--red-border); font-family: var(--font-body); font-size: 13px; font-weight: 900; }
+.pin-key.utility:hover:not(:disabled) { background: var(--red); color: var(--on-accent); border-color: var(--red); }
 .pin-key:disabled { opacity: .55; cursor: not-allowed; }
 .login-alert { display: none; min-height: 38px; border-radius: 10px; border: 1px solid var(--red-border); background: var(--red-light); color: var(--red); padding: 9px 12px; font-size: 12px; font-weight: 800; text-align: center; line-height: 1.6; }
 .login-alert.visible { display: block; }
-.login-primary { display: none; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 58px; margin-top: 1px; border: none; border-radius: 10px; background: var(--accent); color: #fff; font-family: var(--font); font-size: 15px; font-weight: 900; cursor: pointer; transition: background .15s, opacity .15s, transform .06s; }
+.login-primary { display: none; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 58px; margin-top: 1px; border: none; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-family: var(--font-body); font-size: 15px; font-weight: 900; cursor: pointer; transition: background .15s, opacity .15s, transform .06s; }
 .login-primary.visible { display: inline-flex; }
 .login-primary:hover:not(:disabled)  { background: var(--accent-dark); }
 .login-primary:active:not(:disabled) { transform: translateY(1px); }
 .login-primary:disabled { opacity: .56; cursor: not-allowed; }
-.login-secondary { display: none; align-items: center; justify-content: center; width: 100%; min-height: 42px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-secondary); font-family: var(--font); font-size: 12px; font-weight: 800; cursor: pointer; transition: all .15s; }
+.login-secondary { display: none; align-items: center; justify-content: center; width: 100%; min-height: 42px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-secondary); font-family: var(--font-body); font-size: 12px; font-weight: 800; cursor: pointer; transition: all .15s; }
 .login-secondary.visible { display: inline-flex; }
 .login-secondary:hover   { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+/* ── Idle logout (§IDLE-JS) — banner + login notice ────────── */
+.idle-warn {
+  display: none; position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 9000;               /* فوق كل الـ modals (600) وتحت الـ toast — rule 17 */
+  width: min(92vw, 440px);
+  background: var(--amber-light); border: 1px solid var(--amber-border); color: var(--amber-dark);
+  border-radius: 12px; padding: 12px 14px; box-shadow: 0 6px 24px rgba(0,0,0,.18);
+  text-align: center; line-height: 1.7; font-weight: 800; font-size: 13px;
+}
+.idle-warn.visible { display: block; }
+.idle-warn .idle-ask { font-weight: 900; font-size: 14px; }
+.idle-warn button {
+  margin-top: 8px; min-height: 44px; padding: 0 22px; border: none; border-radius: 10px;
+  background: var(--accent); color: var(--on-accent);
+  font-family: var(--font-body); font-size: 14px; font-weight: 900; cursor: pointer;
+}
+.login-notice {
+  display: none; border-radius: 10px; border: 1px solid var(--amber-border);
+  background: var(--amber-light); color: var(--amber-dark);
+  padding: 9px 12px; font-size: 12px; font-weight: 800; text-align: center; line-height: 1.6;
+}
+.login-notice.visible { display: block; }
 
 /* ── Dashboard controls (date range + freshness) ────────────── */
 .dash-controls { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px; }
@@ -296,7 +370,7 @@ body {
 .month-box-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .month-box { height: 34px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--text-secondary); background: var(--surface); cursor: pointer; transition: all .15s; white-space: nowrap; }
 .month-box:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
-.month-box.active { border-color: var(--accent); color: #fff; background: var(--accent); }
+.month-box.active { border-color: var(--accent); color: var(--on-accent); background: var(--accent); }
 
 /* ── فترة سريعة — خيار ثانوي/اختياري جنب مربعات الشهور (قرار أحمد 30-08-2026) ──
    المرجع: ecommoda-html-builder/references/date-range-filter.md — نفس الكومبوننت
@@ -327,7 +401,7 @@ body {
 .freshness-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
 .freshness-text { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
 .refresh-btn { display: flex; align-items: center; gap: 5px; padding: 6px 13px; border: 1.5px solid var(--green-border); border-radius: var(--radius-sm); font-family: inherit; font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-light); cursor: pointer; transition: all .15s; }
-.refresh-btn:hover:not(:disabled) { background: var(--green); color: #fff; border-color: var(--green); }
+.refresh-btn:hover:not(:disabled) { background: var(--green); color: var(--on-accent); border-color: var(--green); }
 .refresh-btn:disabled { opacity: .5; cursor: not-allowed; }
 .refresh-btn.alt { border-color: var(--border-strong); color: var(--text-secondary); background: var(--surface); }
 .refresh-btn.alt:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
@@ -357,7 +431,7 @@ body {
 .state-card details pre { font-family: var(--font-mono); font-size: 11px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; overflow-x: auto; direction: ltr; text-align: left; white-space: pre-wrap; }
 .loading-spinner { width: 26px; height: 26px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.btn-primary { padding: 9px 20px; background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.btn-primary { padding: 9px 20px; background: var(--accent); color: var(--on-accent); border: none; border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .btn-primary:hover { background: var(--accent-dark); }
 
 /* ── Section cards ──────────────────────────────────────────── */
@@ -412,6 +486,25 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
 .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; }
 .chart-title { font-size: 12.5px; font-weight: 800; margin-bottom: 10px; color: var(--text-secondary); }
 .chart-box { position: relative; height: 290px; }
+/* ─── §STYLES::axis-chips (html-builder v6.3.0 · Standards #37 · chart-axis-chips.md §3) ───
+   ليبلات المحور الفئوي = عناصر HTML فوق الكانفس. ⚠️ `.chart-chiprow` من **غير** position
+   (لو أخدت position بتبقى هي مرجع التموضع والـ chips بتنزل تحت الرسم — chart-axis-chips.md §5).
+   `direction: ltr` على الحاوية: Chart.js بيرسم أول عنصر على الشمال، والـ scroll بيبدأ منه. */
+.chart-scroller { overflow-x: auto; overflow-y: hidden; padding-bottom: 6px; direction: ltr; height: 100%; }
+.chart-plot     { position: relative; }
+.chart-plot canvas { display: block; }
+.chart-chiprow  { height: 0; }
+.axis-chip {
+  position: absolute; box-sizing: border-box;
+  text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: var(--font-mono);
+  font-size: 15px; font-weight: 600;
+  color: var(--text-mid);
+  background: var(--surface-2);
+  border: 3px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
 .chart-empty { display: flex; align-items: center; justify-content: center; height: 290px; color: var(--text-muted); font-size: 13px; }
 
 /* ── دونات + بيانات جانبية (زي Performance-Dashboard) — طلب صاحب الأداة 30-08-2026 ── */
@@ -428,7 +521,7 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
 .banner { border-radius: var(--radius); padding: 11px 14px; font-size: 12.5px; font-weight: 700; line-height: 1.8; margin-bottom: 14px; border: 1px solid; }
 .banner.uncl { background: var(--red-light);   border-color: var(--red-border);   color: var(--red); }
 .banner.warn { background: var(--amber-light); border-color: var(--amber-border); color: var(--amber); }
-.banner.info { background: var(--accent-light); border-color: #bfdbfe; color: var(--accent-dark); }
+.banner.info { background: var(--accent-light); border-color: var(--accent-border); color: var(--accent-dark); }
 .banner:empty { display: none; }
 
 /* ── Reason legend (Rule 10 — فوق الجدول، مش tooltip بس) ────── */
@@ -454,7 +547,7 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
 .unified-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
 .section-divider { border-top: 1px solid var(--border); }
 .flt-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--surface-2); cursor: pointer; user-select: none; transition: background .12s; border-radius: var(--radius) var(--radius) 0 0; }
-.flt-header:hover { background: #f0f4f8; }
+.flt-header:hover { background: var(--surface-hover); }
 .flt-header-right { display: flex; align-items: center; gap: 10px; }
 .flt-icon { width: 34px; height: 22.5px; color: var(--text-muted); transition: color .2s; flex-shrink: 0; }
 .flt-icon.active { color: var(--accent); }
@@ -463,7 +556,7 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
 .flt-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
 .flt-body.collapsed { display: none; }
 .clear-btn { display: flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: var(--radius-sm); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .15s; white-space: nowrap; height: 34px; border: 1px solid var(--red-border); color: var(--red); background: var(--red-light); }
-.clear-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+.clear-btn:hover { background: var(--red); color: var(--on-accent); border-color: var(--red); }
 .clear-btn.inactive { border-color: var(--border); color: var(--text-muted); background: var(--surface-2); cursor: not-allowed; opacity: .6; }
 .clear-btn.inactive:hover { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
 .flt-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
@@ -481,7 +574,7 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
 .ms-btn:hover { border-color: var(--accent); }
 .ms-btn.has-selection { border-color: var(--accent); color: var(--accent-dark); background: var(--accent-light); }
 .ms-btn.open { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(37,99,235,.08); }
-.ms-btn .ms-count { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 20px; padding: 1px 7px; min-width: 18px; text-align: center; }
+.ms-btn .ms-count { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--on-accent); background: var(--accent); border-radius: 20px; padding: 1px 7px; min-width: 18px; text-align: center; }
 .ms-btn .ms-arrow { font-size: 9px; color: var(--text-muted); transition: transform .2s; flex-shrink: 0; }
 .ms-btn.open .ms-arrow { transform: rotate(180deg); }
 .ms-menu { position: absolute; top: calc(100% + 4px); right: 0; z-index: 200; width: 270px; max-width: 80vw; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: 0 8px 28px rgba(0,0,0,.14); display: none; flex-direction: column; overflow: hidden; }
@@ -494,7 +587,7 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
 .ms-search { width: 100%; height: 32px; border: 1px solid var(--border-strong); border-radius: 6px; padding: 0 10px; font-family: inherit; font-size: 12px; outline: none; background: var(--surface-2); }
 .ms-search:focus { border-color: var(--accent); background: var(--surface); }
 .ms-selectall-row { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2); font-size: 12px; font-weight: 700; cursor: pointer; user-select: none; }
-.ms-selectall-row:hover { background: #f0f4f8; }
+.ms-selectall-row:hover { background: var(--surface-hover); }
 .ms-list { max-height: 230px; overflow-y: auto; padding: 4px; }
 .ms-item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 6px; font-size: 12.5px; cursor: pointer; user-select: none; transition: background .1s; }
 .ms-item:hover { background: var(--surface-2); }
@@ -506,13 +599,13 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
 .ms-chips-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .ms-chips-row:empty { display: none; }
 .chips-label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
-.ms-chip { display: flex; align-items: center; gap: 5px; background: var(--accent-light); color: var(--accent-dark); border: 1px solid #bfdbfe; border-radius: 20px; padding: 3px 6px 3px 10px; font-size: 11.5px; font-weight: 600; }
+.ms-chip { display: flex; align-items: center; gap: 5px; background: var(--accent-light); color: var(--accent-dark); border: 1px solid var(--accent-border); border-radius: 20px; padding: 3px 6px 3px 10px; font-size: 11.5px; font-weight: 600; }
 .ms-chip button { border: none; background: rgba(37,99,235,.15); color: var(--accent-dark); width: 16px; height: 16px; border-radius: 50%; font-size: 11px; cursor: pointer; line-height: 1; }
-.ms-chip button:hover { background: var(--accent); color: #fff; }
+.ms-chip button:hover { background: var(--accent); color: var(--on-accent); }
 
 /* Table bar */
 .tbl-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: var(--surface-2); cursor: pointer; user-select: none; transition: background .12s; flex-wrap: wrap; }
-.tbl-bar:hover { background: #f0f4f8; }
+.tbl-bar:hover { background: var(--surface-hover); }
 .tbl-bar-right, .tbl-bar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tbl-toggle { font-size: 13px; color: var(--text-muted); transition: transform .25s; }
 .tbl-toggle.open { transform: rotate(180deg); }
@@ -520,7 +613,7 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
 .results-label { font-size: 14px; font-weight: 800; color: var(--text-primary); white-space: nowrap; }
 .results-count { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 34px; padding: 0 10px; font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: var(--purple); background: var(--purple-light); border: 1.5px solid var(--purple-border); border-radius: var(--radius-sm); direction: ltr; }
 .act-btn { display: flex; align-items: center; gap: 5px; padding: 6px 12px; border: 1px solid var(--green-border); border-radius: var(--radius-sm); font-family: inherit; font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-light); cursor: pointer; transition: all .15s; white-space: nowrap; }
-.act-btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
+.act-btn:hover { background: var(--green); color: var(--on-accent); border-color: var(--green); }
 .act-btn:disabled { opacity: .5; cursor: not-allowed; }
 .tbl-body-wrap { border-radius: 0 0 var(--radius) var(--radius); }
 .tbl-body-wrap.collapsed { max-height: 0; overflow: hidden; }
@@ -539,9 +632,9 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
 .data-table thead th:first-child, .data-table tbody td:first-child { border-inline-start: none; }
 .data-table tbody tr:hover { background: var(--surface-2); }
 .data-table tbody tr.row-uncl { background: var(--red-light); }
-.data-table tbody tr.row-uncl:hover { background: #fde8e8; }
+.data-table tbody tr.row-uncl:hover { background: var(--row-uncl-hover); }
 .data-table tbody tr.row-warn { background: var(--amber-light); }
-.data-table tbody tr.row-warn:hover { background: #fef3c7; }
+.data-table tbody tr.row-warn:hover { background: var(--row-warn-hover); }
 .col-num { font-family: var(--font-mono); direction: ltr; white-space: nowrap; }
 .dt-lg-num td.col-num { font-size: 15px; }
 .dt-lg-num td.col-num strong { font-size: 16px; }
@@ -571,7 +664,7 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
 .mini-note { font-size: 11px; color: var(--text-muted); line-height: 1.7; margin-top: 8px; }
 .pagination-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
 .page-info { font-size: 13px; color: var(--text-secondary); font-family: var(--font-mono); padding: 0 8px; direction: ltr; }
-.page-btn { padding: 6px 14px; border-radius: 7px; border: 1px solid var(--border); background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; color: var(--text-primary); transition: background .15s, border-color .15s; }
+.page-btn { padding: 6px 14px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; color: var(--text-primary); transition: background .15s, border-color .15s; }
 .page-btn:hover:not(:disabled) { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
 .page-btn:disabled { opacity: .4; cursor: not-allowed; }
 </style>
@@ -632,14 +725,15 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
         <input type="password" class="settings-input" id="cfgSecret" />
       </div>
       <div class="settings-field" style="border-top:1.5px solid var(--border);padding-top:12px;">
-        <label class="settings-label">فحص النظام</label>
-        <button class="btn btn-outline btn-sm" id="diagBtn" onclick="runDiag()">🩺 افحص الأداة والاتصالات</button>
-        <div id="diagResult" style="margin-top:10px;font-size:12px;line-height:1.7;"></div>
-      </div>
-      <div class="settings-field" style="border-top:1.5px solid var(--border);padding-top:12px;">
         <label class="settings-label">الكاش</label>
         <button class="btn btn-outline btn-sm" onclick="clearCacheAll()">🗑️ امسح كاش كل الفترات</button>
         <div class="mini-note">بيمسح كاش كل الشهور. في الاستخدام العادي مش هتحتاجه — زرار "⟳ تحديث كل الشهور" بيعمل نفس الغرض من غير ما يضيّع الكاش على باقي المستخدمين.</div>
+      </div>
+      <!-- فحص النظام — آخر عنصر دايمًا (templates/21_app-shell.html · Standards #55) -->
+      <div class="settings-field diag-field">
+        <label class="settings-label">فحص النظام</label>
+        <button type="button" class="btn-diag" id="diagBtn" onclick="runDiag()">🩺 افحص الأداة والاتصالات</button>
+        <div class="diag-result" id="diagResult" aria-live="polite"></div>
       </div>
     </div>
     <div class="settings-modal-ftr">
@@ -660,6 +754,20 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
       <div class="cl-version-block">
         <div class="cl-version-row">
           <span class="cl-ver-badge" id="clLatestVerBadge"></span>
+          <span class="cl-ver-date">28-12-2026</span>
+        </div>
+        <ul class="cl-items">
+          <li class="cl-item"><span class="cl-tag fix">إصلاح</span><span><strong>التوقيت بقى بتوقيت القاهرة الفعلي صيفًا وشتاءً.</strong> الحساب كان بإزاحة ثابتة +3 ساعات، ومن نهاية التوقيت الصيفي (29-10-2026) بقى بيغلط ساعة: أوردرات آخر ساعة في اليوم كانت بتتحسب على اليوم اللي بعده، وأعمدة التاريخ والوقت (والتصدير) كانت متقدّمة ساعة. دلوقتي الحساب بـ <code>Africa/Cairo</code> نفسها. صفر تغيير في الـ Worker أو الكاش.</span></li>
+          <li class="cl-item"><span class="cl-tag change">تغيير</span><span><strong>نتيجة «🩺 افحص الأداة» بقت بالعرض الموحّد</strong> — ملخص بالأعداد، الفشل الأول، والقيم الطويلة مطوية. ونافذة الإعدادات بقت بهيدر وفوتر ثابتين والجسم بس بيتمرر، والفحص بقى آخر عنصر فيها.</span></li>
+          <li class="cl-item"><span class="cl-tag new">جديد</span><span><strong>خروج تلقائي بعد 60 دقيقة من غير نشاط</strong> — بانر تحذير قبلها بدقيقة، وشاشة الدخول بتقول السبب. والخروج اليدوي بقى فوري من غير سؤال «تسجيل الخروج؟».</span></li>
+          <li class="cl-item"><span class="cl-tag new">جديد</span><span><strong>اختيار سريع في شاشة الدخول</strong> — آخر موظفين اتنين دخلوا من الجهاز ده بيظهروا كأزرار فوق القايمة (بيعدّوا على نفس التحقق). والشاشة بقت تقول «الرقم السري» بدل «PIN»، وسطر الوصف الثابت اتشال.</span></li>
+          <li class="cl-item"><span class="cl-tag fix">إصلاح</span><span><strong>رسالة «الحساب موقوف» و«المستخدم غير موجود» مابقتش بتختفي</strong> قبل ما تتقري، والقايمة والكيباد بقوا مقفولين أثناء التحميل والتحقق. ونافذة الإعدادات مابقتش بتفتح لوحدها فوق شاشة الدخول على جهاز جديد.</span></li>
+          <li class="cl-item"><span class="cl-tag change">تغيير</span><span><strong>مهلة 90 ثانية لأي نداء للـ Worker</strong> بدل التحميل اللي بيلف للأبد. والألوان كلها بقت من توكنز التصميم (صفر لون مكتوب حرفيًا)، والرمادي الباهت بقى أغمق شوية، وخط ولون محاور الرسوم بقوا من التوكنز ومفيش ليبلات مايلة.</span></li>
+        </ul>
+      </div>
+      <div class="cl-version-block">
+        <div class="cl-version-row">
+          <span class="cl-ver-badge old">v1.15.0</span>
           <span class="cl-ver-date">02-09-2026</span>
         </div>
         <ul class="cl-items">
@@ -893,7 +1001,7 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
 
           <h4>كيف تعمل — Workflow</h4>
           <ol>
-            <li>الموظف يسجّل دخول بالـ PIN (Universal D1 Auth) — الدخول والخروج بيتسجّلوا في D1.</li>
+            <li>الموظف يسجّل دخول بالرقم السري (Universal D1 Auth) — الدخول والخروج بيتسجّلوا في D1. الخروج فوري بالضغط على الاسم في الهيدر، وتلقائي بعد <strong>60 دقيقة</strong> من غير نشاط (بتحذير قبلها بدقيقة).</li>
             <li>تاب "الصفحة الرئيسية" بيعرض <strong>٦ مربعات شهور</strong> (الشهر الحالي + لحد ٥ سابقين) — مقصوصة على تاريخ بداية التشغيل، فمفيش مربّع بيظهر لشهر قبله.</li>
             <li>بعد الدخول بيتحمّل أحدث شهر متاح تلقائيًا — كاش-أولاً (<code>get_meta</code> لكل شهر، من غير أي نداء لشوبيفاي).</li>
             <li>الضغط على أي مربّع شهر بيبدّل الفترة المعروضة لشهر ده بس، <strong>وبيسحبه من شوبيفاي مباشرة</strong> — مش كاش، بغض النظر عن حالة الكاش وقتها.</li>
@@ -963,8 +1071,8 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
             <li><code>§LOGIN</code> — شاشة الدخول (خطوتان)</li>
             <li><code>§TOOL</code> — ٦ تابات: الصفحة الرئيسية (وفيها جدول كل الأوردرات في آخرها) · تحت التجهيز · خرج للشحن · المناديب · المحافظات · الإلغاء والمرتجعات</li>
             <li><code>§CONFIG</code> — WORKER_URL · LS_SECRET · apiRequest/apiGet/apiPost · orderLink</li>
-            <li><code>§SHELL-JS</code> — TOOL_VERSION · الإعدادات · النسخة · التوست · التاريخ/الوقت · diag</li>
-            <li><code>§AUTH-JS</code> — منظومة الدخول الكاملة</li>
+            <li><code>§SHELL-JS</code> — TOOL_VERSION · الإعدادات · النسخة · التوست · التاريخ/الوقت (<code>cairoParts</code> — constants §13) · فحص النظام الموحّد (<code>renderDiag</code>)</li>
+            <li><code>§AUTH-JS</code> — منظومة الدخول الكاملة (+ اختيار سريع لآخر موظفين) · <code>§IDLE-JS</code> خروج تلقائي بعد 60 دقيقة عدم نشاط</li>
             <li><code>§DASH-JS</code> — مربعات الشهور (الفلتر الأساسي، الأحدث أولاً) · فلتر "فترة سريعة (اختياري)" ثانوي جنبها (<code>applyRangePreset</code>/<code>applySpecificMonth</code>) · التحميل · مؤشر الطزاجة · حساب المربعات · الرسوم · الجداول · مربعات KPI تاب "تحت التجهيز" و"خرج للشحن" (قابلة للضغط كفلتر سريع) · كروت المناديب الانتقالية (تحت التجهيز/تحت الشحن) + جدول تفصيلي لأوردرات المندوب المختار (<code>renderDelegateOrdersTable</code>) · جدولا تاب "المناديب" (<code>renderDelegatesTab</code>: زاوية انتقالية بعمر الأوردر + زاوية نهائية) · جدولا تاب "المحافظات" (<code>renderRegionsTab</code>) · دونات "توزيع المناطق" ببيانات جانبية (نسبة + عدد لكل منطقة)</li>
             <li><code>§REASONS-JS</code> — <code>UNCL_REASON_LABELS</code>: الكلام والإجراء لكل كود سبب</li>
             <li><code>§ORDERS-JS</code> — جدول "الصفحة الرئيسية": الفلاتر المتعددة · الترتيب · الجدول التفصيلي · تصدير XLSX</li>
@@ -1016,6 +1124,13 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
 <!-- ══════════════════════════════════════════════════════
      §LOGIN
      ══════════════════════════════════════════════════════ -->
+<!-- Idle warning banner — §IDLE-JS (z-index 9000). النص بيتملا من JS. -->
+<div class="idle-warn" id="idleWarn" role="alert">
+  <div id="idleWarnText"></div>
+  <div class="idle-ask" id="idleWarnAsk"></div>
+  <button type="button" onclick="idleStay()">أنا موجود</button>
+</div>
+
 <div class="login-overlay" id="loginOverlay">
   <div class="login-card">
 
@@ -1027,22 +1142,30 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
     <div class="login-top">
       <div class="login-icon">🛰️</div>
       <div class="login-title">Logistics Control Center</div>
-      <div class="login-desc">لوحة مسئول الشحن</div>
       <div class="login-sub" id="loginSub"></div>
     </div>
 
     <div class="login-body">
+      <!-- Quick-pick chips (06-12-2026 — Standards #58) — last 2 employees who
+           logged in successfully on this device/tool. 'employee' mode only,
+           hidden once a name is picked. Clicking a chip goes through the
+           normal handleEmployeeChange() validation — never a shortcut. -->
+      <div class="quick-pick" id="quickPick" style="display:none;">
+        <div class="quick-pick-label">اختيار سريع</div>
+        <div class="quick-pick-row" id="quickPickRow"></div>
+      </div>
+
       <div class="login-field">
-        <select id="loginSelect" onchange="handleEmployeeChange()" disabled>
+        <select aria-label="اختيار الموظف" id="loginSelect" onchange="handleEmployeeChange()" disabled>
           <option value="">اختر اسمك للمتابعة</option>
         </select>
         <div class="login-status warn" id="loginStatus">الإعدادات غير مكتملة — افتح الإعدادات أولاً.</div>
       </div>
 
+      <div class="login-notice" id="loginNotice"></div>
       <div class="login-alert" id="loginAlert"></div>
 
       <div class="pin-zone" id="pinZone">
-        <div class="pin-label" id="pinLabel">أدخل الـ PIN</div>
         <div class="pin-slots" id="pinSlots">
           <div class="pin-slot empty" id="pinSlot0"></div>
           <div class="pin-slot empty" id="pinSlot1"></div>
@@ -1064,7 +1187,7 @@ details.sec[open] > summary.sec-hdr .sec-toggle-arrow { transform: rotate(180deg
           <button class="pin-key utility" onclick="pressPinKey('back')">←</button>
         </div>
         <button class="login-primary visible" id="loginPrimaryBtn" onclick="handlePrimaryLoginAction()" disabled>دخول</button>
-        <button class="login-secondary" id="loginSecondaryBtn" onclick="restartNewPinFlow()">الرجوع لإدخال PIN جديد</button>
+        <button class="login-secondary" id="loginSecondaryBtn" onclick="restartNewPinFlow()">الرجوع لإدخال رقم سري جديد</button>
       </div>
     </div>
   </div>
@@ -2025,14 +2148,25 @@ function isConfigured() {
 
 // ⚠️ apiRequest مش تجميل: `await resp.json()` المباشرة بتخلط تلات حالات مختلفة
 // في رسالة واحدة غامضة — الـ Worker رد بخطأ · مقدرناش نوصله (URL/CORS) · رد مش JSON.
-async function apiRequest(url, opts) {
-  let resp;
+// 🟠 المهلة (H-7): من غيرها Worker واقف = spinner بيلف دقايق، والموظف بيعمل
+// refresh وسط عملية كتابة. نص رسالة المهلة جزء من القاعدة — العملية ممكن تكون تمّت.
+const API_TIMEOUT_MS = 90000;   // طويلة عن قصد: القطع بدري أسوأ من الانتظار
+
+async function apiRequest(url, opts = {}) {
+  const ctrl  = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), API_TIMEOUT_MS);
+  let resp, text;
   try {
-    resp = await fetch(url, opts);
+    resp = await fetch(url, { ...opts, signal: ctrl.signal });
+    text = await resp.text();               // المهلة بتغطي قراءة الرد كمان
   } catch (e) {
+    if (e.name === 'AbortError')
+      throw new Error(`الـ Worker ما ردّش خلال ${API_TIMEOUT_MS / 1000} ثانية — `
+        + `راجع تاب السجل قبل ما تعيد المحاولة: ممكن تكون العملية تمّت`);
     throw new Error(`تعذّر الوصول للـ Worker — يا الـ Worker مش شغّال يا نطاق الصفحة محجوب (CORS): ${e.message}`);
+  } finally {
+    clearTimeout(timer);
   }
-  const text = await resp.text();
   let data;
   try { data = JSON.parse(text); }
   catch { throw new Error(`رد غير متوقع من الـ Worker (HTTP ${resp.status}): ${text.slice(0, 160)}`); }
@@ -2075,7 +2209,7 @@ function orderLink(orderNumber, orderId) {
 // ══════════════════════════════════════════════════════
 // §SHELL-JS
 // ══════════════════════════════════════════════════════
-const TOOL_VERSION = 'v1.15.0';   // ← المصدر الوحيد لرقم النسخة في الأداة كلها
+const TOOL_VERSION = 'v1.16.0';   // ← المصدر الوحيد لرقم النسخة في الأداة كلها
 
 // أقل نسخة Worker الواجهة دي بتشتغل معاها — **مالهاش أي علاقة بـ TOOL_VERSION**.
 // الرقمين مستقلين بالتصميم، والمقارنة بينهم بالتساوي كانت بتولّع تحذير كاذب دايم
@@ -2094,52 +2228,59 @@ function esc(v) {
 const fmtInt = v => Math.round(Number(v) || 0).toLocaleString('en-US');
 const fmtPct = v => `${(Number(v) || 0).toFixed(1)}%`;
 
-// ── Date/Time (Cairo UTC+3) — datetime-format.md ──
-function toCairo(iso) { return new Date(new Date(iso).getTime() + 3 * 60 * 60 * 1000); }
-function cairoNow()   { return toCairo(new Date().toISOString()); }
-function cairoDateStr(d) {
-  const pad = n => String(n).padStart(2, '0');
-  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+// ── Date/Time — توقيت القاهرة بـ Intl (ecommoda-constants §13) · datetime-format.md ──
+// ─── §CONFIG::time — ecommoda-constants §13 · انسخ البلوك كله بالحرف ───
+const CAIRO_TZ = 'Africa/Cairo';
+const _cairoFmt = new Intl.DateTimeFormat('en-CA', {
+  timeZone: CAIRO_TZ, hourCycle: 'h23',
+  year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit',
+});
+function cairoParts(d) {
+  const o = {};
+  for (const p of _cairoFmt.formatToParts(d)) if (p.type !== 'literal') o[p.type] = p.value;
+  if (o.hour === '24') o.hour = '00';        // حارس: بعض المحركات بترجّع 24
+  return o;
 }
-function addDays(ymdStr, n) {
-  const d = new Date(`${ymdStr}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + n);
-  return cairoDateStr(d);
+function cairoOffsetMinutes(d) {             // ١٨٠ صيفًا · ١٢٠ شتاءً
+  const p = cairoParts(d);
+  return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day,
+                              +p.hour, +p.minute, +p.second) - d.getTime()) / 60000);
 }
-function formatDateTime(iso) {
-  if (!iso) return '—';
-  const d = toCairo(iso), pad = n => String(n).padStart(2, '0');
-  let h = d.getUTCHours();
+// YYYY-MM-DD بالقاهرة — من غير بارامتر = النهارده · cairoDateStr(new Date(iso)) = يوم الحدث
+function cairoDateStr(d = new Date()) { const p = cairoParts(d); return `${p.year}-${p.month}-${p.day}`; }
+// حساب أيام على تاريخ نصّي — آمن: منتصف ليل UTC، مفيش توقيت جوّاه
+function addDays(s, n) {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+}
+// أول لحظة في يوم القاهرة بـ UTC — الإزاحة بتتقاس مرتين عشان يوم التحويل
+function cairoMidnightUTC(s) {
+  const t = Date.parse(`${s}T00:00:00.000Z`);
+  const guess = t - cairoOffsetMinutes(new Date(t)) * 60000;
+  return t - cairoOffsetMinutes(new Date(guess)) * 60000;
+}
+// حدود يوم تقويمي بالقاهرة → UTC (يوم ٢٥ ساعة أو ٢٣ ساعة بيطلع صح)
+function cairoDayBoundsUTC(s) {
+  return {
+    start: new Date(cairoMidnightUTC(s)).toISOString(),
+    end:   new Date(cairoMidnightUTC(addDays(s, 1)) - 1).toISOString(),
+  };
+}
+// ⚠️ ممنوع أي ثابت إزاحة (CAIRO_OFFSET_HOURS / +3 ساعات) أو toCairo() في أي مكان — §13.
+// الصيغة الموحّدة — cairoParts من فوق. ممنوع تطلّع الوقت من نص formatDateTime بـ split.
+function _ampm12(p) {
+  let h = +p.hour;
   const ampm = h >= 12 ? 'مساءً' : 'صباحاً';
   h = h % 12 || 12;
-  return `📅 ${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()} 🕐 ${pad(h)}:${pad(d.getUTCMinutes())} ${ampm}`;
+  return `${String(h).padStart(2, '0')}:${p.minute} ${ampm}`;
 }
-function formatDate(iso) {
-  if (!iso) return '—';
-  const d = toCairo(iso), pad = n => String(n).padStart(2, '0');
-  return `📅 ${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`;
-}
-function formatTimeOnly(iso) {
-  if (!iso) return '—';
-  const d = toCairo(iso), pad = n => String(n).padStart(2, '0');
-  let h = d.getUTCHours();
-  const ampm = h >= 12 ? 'مساءً' : 'صباحاً';
-  h = h % 12 || 12;
-  return `🕐 ${pad(h)}:${pad(d.getUTCMinutes())} ${ampm}`;
-}
-function formatDateForExport(iso) {   // عمود XLSX — بدون إيموجي
-  if (!iso) return '';
-  const d = toCairo(iso), pad = n => String(n).padStart(2, '0');
-  return `${pad(d.getUTCDate())}-${pad(d.getUTCMonth() + 1)}-${d.getUTCFullYear()}`;
-}
-function formatTimeForExport(iso) {
-  if (!iso) return '';
-  const d = toCairo(iso), pad = n => String(n).padStart(2, '0');
-  let h = d.getUTCHours();
-  const ampm = h >= 12 ? 'مساءً' : 'صباحاً';
-  h = h % 12 || 12;
-  return `${pad(h)}:${pad(d.getUTCMinutes())} ${ampm}`;
-}
+function formatDateTime(iso) { if (!iso) return '—'; const p = cairoParts(new Date(iso)); return `📅 ${p.day}/${p.month}/${p.year} 🕐 ${_ampm12(p)}`; }
+function formatDate(iso)     { if (!iso) return '—'; const p = cairoParts(new Date(iso)); return `📅 ${p.day}/${p.month}/${p.year}`; }
+function formatTimeOnly(iso) { if (!iso) return '—'; return `🕐 ${_ampm12(cairoParts(new Date(iso)))}`; }
+// أعمدة XLSX بس — من غير إيموجي (بيكسر الفرز والفلترة جوّه الشيت)
+function formatDateForExport(iso) { if (!iso) return ''; const p = cairoParts(new Date(iso)); return `${p.day}-${p.month}-${p.year}`; }
+function formatTimeForExport(iso) { if (!iso) return ''; return _ampm12(cairoParts(new Date(iso))); }
 function ageDays(iso) {
   if (!iso) return null;
   return Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
@@ -2160,12 +2301,14 @@ function monthLabel(ym) {
   return `${MONTH_NAMES[Number(m)] || m} ${y}`;
 }
 function cssVar(name) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888';
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();   // التوكن الناقص يبان فاضي مش رمادي مزيّف
 }
 
 // ── Settings ──
 function openSettings() {
   document.getElementById('cfgSecret').value = getConfig().workerSecret || '';
+  const diag = document.getElementById('diagResult');
+  if (diag) diag.innerHTML = '';              // نتيجة فحص قديمة = معلومة مضلّلة
   document.getElementById('settingsOverlay').classList.add('open');
 }
 function closeSettings()            { document.getElementById('settingsOverlay').classList.remove('open'); }
@@ -2211,6 +2354,7 @@ function cmpVersion(a, b) {
 }
 
 async function checkWorkerVersion() {
+  if (!isConfigured()) return;   // 🔴 من غيره الإعدادات بتفتح لوحدها على أي جهاز جديد (Step 2 بند 29)
   try {
     const d = await apiGet('get_config');
     workerVersion = d.version || null;
@@ -2266,23 +2410,102 @@ function playBeep(type) {
   } catch {}
 }
 
-// ── Diag ──
+// ── §SHELL-JS::diag — فحص النظام (modals-patterns.md § 1ب) ─────
+const DIAG_LONG  = 120;   // قيمة ✅/ℹ️ أطول من كده بتتطوي. ❌ و⚠️ مابيتطووش أبدًا
+const DIAG_ORDER = { fail: 0, warn: 1, ok: 2, info: 3 };
+const DIAG_ICON  = { fail: '❌', warn: '⚠️', ok: '✅', info: 'ℹ️' };
+
+// بيفهم شكلين checks (مصفوفة · كائن) — ecommoda-worker-builder § شكل checks
+function diagRows(checks) {
+  if (Array.isArray(checks)) return checks.map(c => ({
+    // من غير ok = معلومة، مش نجاح
+    state: c?.ok == null ? 'info' : (c.ok ? 'ok' : 'fail'),
+    // الـ Worker هنا بيرجّع check/info (شكل أقدم) — نفس المعنى، اسم مختلف
+    label: String(c?.label ?? c?.name ?? c?.check ?? '—'),
+    value: c?.detail ?? c?.info,
+  }));
+  if (!checks) return [];
+  if (typeof checks !== 'object') return [{ state: 'info', label: 'checks', value: checks }];
+  return Object.entries(checks).map(([k, v]) => {
+    let state = 'info';
+    if (/(Error|Warning)$/.test(k))        state = 'warn';
+    else if (/^FAILED/i.test(String(v)))   state = 'fail';
+    else if (v === 'ok' || v === true)     state = 'ok';
+    else if (v === false)                  state = 'fail';
+    return { state, label: k, value: v };
+  });
+}
+
+function diagItemHtml(r) {
+  const v = r.value;
+  const text = v == null ? ''
+    : Array.isArray(v) && v.every(x => typeof x !== 'object') ? v.join(', ')
+    : typeof v === 'object' ? JSON.stringify(v) : String(v);
+  // bdi إلزامي: ℹ حرف LTR، فمن غير العزل الأيقونة والعدد بيتلخبطوا جنب اسم إنجليزي
+  const head = `<bdi>${DIAG_ICON[r.state]}</bdi> <b><bdi>${esc(r.label)}</bdi></b>`;
+  if (!text) return `<div class="diag-row ${r.state}">${head}</div>`;
+
+  const dir = /[\u0600-\u06FF]/.test(text) ? 'rtl' : 'ltr';   // القيم الإنجليزي LTR
+  const foldable = (r.state === 'ok' || r.state === 'info') && text.length > DIAG_LONG;
+  if (!foldable)
+    return `<div class="diag-row ${r.state}">${head} — <span class="diag-val" dir="${dir}">${esc(text)}</span></div>`;
+
+  const parts = text.split(/\s*[,،]\s*/).filter(Boolean).length;
+  const size = parts > 5 ? `${parts.toLocaleString('en-US')} عنصر`
+                         : `${text.length.toLocaleString('en-US')} حرف`;
+  return `<details class="diag-row ${r.state}"><summary>${head} — ${size}</summary>`
+       + `<div class="diag-long" dir="${dir}">${esc(text)}</div></details>`;
+}
+
+function renderDiag(data) {
+  let rows = diagRows(data?.checks);
+
+  if (!rows.length) {
+    // رد من غير checks: بيتعرض زي ما هو، ومايتحسبش نجاح
+    const rest = Object.entries(data || {}).filter(([k]) => !['ok', 'success', 'checks'].includes(k));
+    rows = rest.map(([k, v]) => ({
+      state: /(error|warning)$/i.test(k) && v ? 'warn' : 'info', label: k, value: v,
+    }));
+    rows.push({ state: rest.length ? 'warn' : 'fail', label: 'checks', value: 'الـ Worker رد من غير checks' });
+  }
+  if (data?.ok === false && !rows.some(r => r.state === 'fail'))
+    rows.push({ state: 'fail', label: 'ok = false', value: data.error || 'الـ Worker قال إن الفحص فشل' });
+
+  const n = { fail: 0, warn: 0, ok: 0, info: 0 };
+  rows.forEach(r => n[r.state]++);
+  const tone = n.fail ? 'fail' : n.warn ? 'warn' : n.ok ? 'ok' : 'info';
+  const summary = Object.keys(DIAG_ORDER)
+    .map(s => `<bdi dir="rtl"><bdi>${DIAG_ICON[s]}</bdi> ${n[s].toLocaleString('en-US')}</bdi>`).join(' · ');
+
+  document.getElementById('diagResult').innerHTML =
+    `<div class="diag-summary ${tone}">${summary}</div>`
+    + [...rows].sort((a, b) => DIAG_ORDER[a.state] - DIAG_ORDER[b.state]).map(diagItemHtml).join('');
+}
+
 async function runDiag() {
-  const box = document.getElementById('diagResult');
   const btn = document.getElementById('diagBtn');
-  btn.disabled = true; box.innerHTML = '<span class="loading-spinner"></span>';
+  const box = document.getElementById('diagResult');
+  if (btn.disabled) return;
+  // لازم قبل apiGet: من غيره apiGet بيعيد فتح الإعدادات ويمسح السر المكتوب ولسه ما اتحفظش
+  if (!isConfigured()) {
+    box.innerHTML = '<div class="diag-row fail">❌ احفظ الـ WORKER SECRET الأول وبعدين افحص</div>';
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = '⏳ جارٍ الفحص…';
+  box.innerHTML = '';
   try {
     const d = await apiGet('diag');
-    box.innerHTML = (d.checks || []).map(c =>
-      `<div class="diag-line"><span class="dl-ico">${c.ok ? '✅' : '❌'}</span>
-       <span><strong>${esc(c.name)}</strong>${c.info ? `<div class="dl-info">${esc(c.info)}</div>` : ''}</span></div>`
-    ).join('') + `<div class="dl-info" style="margin-top:8px;">نسخة الـ Worker: ${esc(d.version)} · نسخة الكاش: ${esc(d.cacheVersion)} · الـ Origin: ${esc(d.origin)}</div>`;
+    renderDiag(d);
+    box.insertAdjacentHTML('beforeend', `<div class="diag-row info"><bdi>ℹ️</bdi> نسخة الـ Worker: <bdi>${esc(d.version)}</bdi> · نسخة الكاش: <bdi>${esc(d.cacheVersion)}</bdi> · الـ Origin: <bdi>${esc(d.origin)}</bdi></div>`);
   } catch (e) {
-    box.innerHTML = `<div class="diag-line"><span class="dl-ico">❌</span><span>${esc(e.message)}</span></div>`;
+    box.innerHTML = `<div class="diag-row fail">❌ <b>الفحص ما اتنفّذش</b> — ${esc(e.message)}</div>`;
   } finally {
     btn.disabled = false;
+    btn.textContent = '🩺 افحص الأداة والاتصالات';
   }
 }
+
 async function clearCacheAll() {
   if (!confirm('مسح كاش كل الفترات؟ أول تحميل بعد كده هيسحب من شوبيفاي من الأول.')) return;
   try {
@@ -2419,25 +2642,34 @@ async function loadEmployeesList() {
 
   status.className   = 'login-status info';
   status.textContent = 'جارٍ تحميل قائمة الموظفين...';
+  setLoginBusy(true);   // Standards #59 — أي نداء async متلفّ بالقفل (setLoginBusy(false) في finally هي اللي بتفتح القايمة)
 
   try {
     const data      = await apiGet('get_employees');
     const employees = data.employees || [];
+
     employees.forEach(e => {
       const o = document.createElement('option');
       o.value = e.username; o.textContent = e.display_name;
       sel.appendChild(o);
     });
-    sel.disabled       = false;
+
+    renderQuickPick();   // chips بعد ما القايمة اتحمّلت (Standards #59) — sel.disabled = false اتشالت: setLoginBusy(false) بتفتحها لو فيها موظفين
     status.className   = employees.length ? 'login-status info' : 'login-status warn';
-    status.textContent = employees.length ? '' : 'لا يوجد موظفون نشطون.';
+    status.textContent = employees.length
+      ? ''  // 01-09-2026 (Standards #34): كانت هنا رسالة إرشاد الاختيار — بقت في placeholder القائمة نفسها، مفيش داعي لتكرارها
+      : 'لا يوجد موظفون نشطون.';
   } catch (err) {
     status.className   = 'login-status error';
     status.textContent = 'تعذّر تحميل قائمة الموظفين.';
     showLoginAlert(err.message || 'تعذّر تحميل قائمة الموظفين.');
+  } finally {
+    setLoginBusy(false);
   }
 }
 
+// ── Employee selected ─────────────────────────────────────────
+// Calls check_employee → verifies BOTH hasPin AND isActive
 async function handleEmployeeChange() {
   if (isLoginBusy) return;
   clearTimeout(autoLoginTimer);
@@ -2446,54 +2678,103 @@ async function handleEmployeeChange() {
 
   const sel      = document.getElementById('loginSelect');
   const username = sel.value || '';
+
   if (!username) { renderLoginMode('employee'); return; }
 
   renderLoginMode('employee');
+  setLoginBusy(true);   // Standards #59 — القايمة والكيباد والـ chips مقفولين لحد ما check_employee يرجع
   document.getElementById('loginSub').textContent = 'جارٍ التحقق من الحساب...';
 
   try {
     const data = await apiGet('check_employee', { username });
-    if (!data.exists)   { showLoginAlert('المستخدم غير موجود'); sel.value=''; renderLoginMode('employee'); playBeep('error'); return; }
-    if (!data.isActive) { showLoginAlert('الحساب موقوف — تواصل مع المسؤول'); sel.value=''; renderLoginMode('employee'); playBeep('error'); return; }
+
+    if (!data.exists)   throw new Error('المستخدم غير موجود');
+    // isActive check — rejects suspended accounts even with correct PIN
+    if (!data.isActive) throw new Error('الحساب موقوف — تواصل مع المسؤول');
+
     renderLoginMode(data.hasPin ? 'existing' : 'new');
   } catch (err) {
+    // ⚠️ الترتيب إلزامي (Standards #59): renderLoginMode الأول (أول حاجة بتعملها clearLoginAlert)
+    //    وبعدها showLoginAlert. العكس = الرسالة تظهر لحظة وتتمسح والموظف مايشوفهاش.
+    sel.value = '';
+    renderLoginMode('employee');
     showLoginAlert(err.message || 'تعذّر التحقق من الحساب');
-    sel.value = ''; renderLoginMode('employee'); playBeep('error');
+    playBeep('error');
+  } finally {
+    setLoginBusy(false);
   }
 }
 
+// ── Login mode state machine ──────────────────────────────────
+// 4 states: employee → existing|new → confirm
+// TWO-STEP REVEAL: in 'employee' mode both pinZone AND primaryBtn stay hidden.
+// Controls: pinZone visibility, primaryBtn text, secondaryBtn visibility
+// (06-12-2026 — Standards #58: pinLabel removed — #loginSub is now the ONLY
+// guidance line; "PIN" renamed to "الرقم السري" in all user-facing strings —
+// internal JS names/comments keep "pin*", that's code not UI text)
 function renderLoginMode(mode) {
   loginMode = mode;
   const pinZone   = document.getElementById('pinZone');
-  const pinLabel  = document.getElementById('pinLabel');
   const primary   = document.getElementById('loginPrimaryBtn');
   const secondary = document.getElementById('loginSecondaryBtn');
+  // Standards #59: setLoginBusy(true, text) بتحفظ نص الزرار، ولو الوضع اتغيّر جوّه النداء
+  // setLoginBusy(false) كانت بترجّع النص القديم فوق الجديد
+  delete primary.dataset.prevText;
 
   pinZone.classList.toggle('visible', mode !== 'employee');
   primary.classList.toggle('visible', mode !== 'employee');
   secondary.classList.toggle('visible', mode === 'confirm');
   resetPinState(false);
   clearLoginAlert();
+  if (mode === 'employee') renderQuickPick(); else hideQuickPick();
 
   const sub = document.getElementById('loginSub');
-  if (mode === 'employee') { sub.textContent=''; pinLabel.textContent='أدخل الـ PIN'; primary.textContent='دخول'; primary.disabled=true; return; }
-  if (mode === 'existing') { sub.textContent='أدخل الـ PIN'; pinLabel.textContent='أدخل الـ PIN'; primary.textContent='دخول'; primary.disabled=true; return; }
-  if (mode === 'new')      { sub.textContent='أول مرة؟ أنشئ PIN من 4 أرقام'; pinLabel.textContent='أنشئ PIN جديد'; primary.textContent='متابعة'; primary.disabled=true; return; }
-  if (mode === 'confirm')  { sub.textContent='أعد إدخال الـ PIN للتأكيد'; pinLabel.textContent='تأكيد الـ PIN'; primary.textContent='تأكيد وتسجيل الدخول'; primary.disabled=true; }
+  if (mode === 'employee') {
+    sub.textContent      = '';  // 01-09-2026: كان "اختر اسمك للمتابعة" — النص ده بقى placeholder القائمة نفسها (اسمي مش subtitle منفصل)
+    primary.textContent  = 'دخول';
+    primary.disabled     = true;
+    return;
+  }
+  if (mode === 'existing') {
+    sub.textContent      = 'أدخل الرقم السري';
+    primary.textContent  = 'دخول';
+    primary.disabled     = true;
+    return;
+  }
+  if (mode === 'new') {
+    sub.textContent      = 'أول مرة؟ أنشئ رقم سري من 4 أرقام';
+    primary.textContent  = 'متابعة';
+    primary.disabled     = true;
+    return;
+  }
+  if (mode === 'confirm') {
+    sub.textContent      = 'أعد إدخال الرقم السري للتأكيد';
+    primary.textContent  = 'تأكيد وتسجيل الدخول';
+    primary.disabled     = true;
+  }
 }
+
 function restartNewPinFlow() { pendingNewPin = ''; renderLoginMode('new'); }
 
+// ── PIN keypad ────────────────────────────────────────────────
 function pressPinKey(key) {
   if (isLoginBusy || loginMode === 'employee') return;
   clearTimeout(autoLoginTimer);
-  if      (key === 'clear')                            pinDigits = [];
-  else if (key === 'back')                             pinDigits.pop();
-  else if (/^\d$/.test(key) && pinDigits.length < 4)   pinDigits.push(key);
+
+  if      (key === 'clear')                               pinDigits = [];
+  else if (key === 'back')                                pinDigits.pop();
+  else if (/^\d$/.test(key) && pinDigits.length < 4)     pinDigits.push(key);
+
   clearLoginAlert();
   renderPinSlots();
   updatePrimaryLoginState();
-  if (pinDigits.length === 4) autoLoginTimer = setTimeout(() => handlePrimaryLoginAction(), 140);
+
+  // Auto-submit 140ms after 4th digit entered
+  if (pinDigits.length === 4) {
+    autoLoginTimer = setTimeout(() => handlePrimaryLoginAction(), 140);
+  }
 }
+
 function renderPinSlots() {
   for (let i = 0; i < 4; i++) {
     const slot = document.getElementById(`pinSlot${i}`);
@@ -2501,68 +2782,136 @@ function renderPinSlots() {
     slot.classList.add(i < pinDigits.length ? 'filled' : 'empty');
   }
 }
+
 function resetPinState(clearPending = true) {
   pinDigits = [];
   if (clearPending && loginMode !== 'confirm') pendingNewPin = '';
   renderPinSlots();
   updatePrimaryLoginState();
 }
+
 function updatePrimaryLoginState() {
   document.getElementById('loginPrimaryBtn').disabled =
     loginMode === 'employee' || pinDigits.length !== 4 || isLoginBusy;
 }
+
+// ── Primary button action — dispatches by loginMode ──────────
 async function handlePrimaryLoginAction() {
   if (isLoginBusy || loginMode === 'employee' || pinDigits.length !== 4) return;
-  if (loginMode === 'existing') { await verifyExistingPin(); return; }
+  if (loginMode === 'existing') { await verifyExistingPin();      return; }
   if (loginMode === 'new')      { pendingNewPin = pinDigits.join(''); renderLoginMode('confirm'); return; }
   if (loginMode === 'confirm')  { await registerNewPinAndLogin(); }
 }
+
+// ── Verify existing PIN ───────────────────────────────────────
 async function verifyExistingPin() {
   const username = document.getElementById('loginSelect').value;
   const pin      = pinDigits.join('');
   setLoginBusy(true, '⏳ جاري التحقق...');
   try {
     const data = await apiPost('verify_employee', { username, pin });
-    if (!data.ok) { await presentLoginPinError('PIN خطأ — حاول مرة أخرى'); return; }
-    if (data.logged === false) showToast('الدخول تم، لكن ما اتسجّلش في السجل', 'warn', 5000);
+    if (!data.ok) { await presentLoginPinError('الرقم السري غير صحيح — حاول مرة أخرى'); return; }
+    if (data.logged === false) showToast('الدخول تم، لكن ما اتسجّلش في السجل', 'warning', 5000);
     await finishLogin(username, data.displayName);
   } catch (err) {
-    await presentLoginPinError(err.message || 'PIN خطأ');
-  } finally { setLoginBusy(false); }
-}
-async function registerNewPinAndLogin() {
-  const username   = document.getElementById('loginSelect').value;
-  const confirmPin = pinDigits.join('');
-  if (confirmPin !== pendingNewPin) {
-    await presentLoginPinError('الـ PIN غير متطابق — حاول مرة أخرى');
-    pendingNewPin = ''; renderLoginMode('new'); return;
+    await presentLoginPinError(err.message || 'الرقم السري غير صحيح');
+  } finally {
+    setLoginBusy(false);
   }
+}
+
+// ── Register new PIN then login ───────────────────────────────
+async function registerNewPinAndLogin() {
+  const username    = document.getElementById('loginSelect').value;
+  const confirmPin  = pinDigits.join('');
   setLoginBusy(true, '⏳ جاري التسجيل...');
   try {
+    // Standards #59: فحص عدم التطابق جوّه القفل — اهتزاز الخطأ (760ms) await، والكيباد لازم يفضل مقفول طوله
+    if (confirmPin !== pendingNewPin) {
+      await presentLoginPinError('الرقم السري غير متطابق — حاول مرة أخرى');
+      pendingNewPin = ''; renderLoginMode('new'); return;
+    }
     const reg = await apiPost('register_pin', { username, pin: pendingNewPin });
-    if (reg && reg.ok === false) { await presentLoginPinError(reg.error || 'تعذّر تسجيل الـ PIN'); return; }
+    if (reg && reg.ok === false) { await presentLoginPinError(reg.error || 'تعذّر تسجيل الرقم السري'); return; }
     const data = await apiPost('verify_employee', { username, pin: pendingNewPin });
     if (!data.ok) { await presentLoginPinError(data.error || 'تعذّر تسجيل الدخول'); return; }
     await finishLogin(username, data.displayName);
   } catch (err) {
-    await presentLoginPinError(err.message || 'تعذّر تسجيل الـ PIN');
-  } finally { setLoginBusy(false); }
+    await presentLoginPinError(err.message || 'تعذّر تسجيل الرقم السري');
+  } finally {
+    setLoginBusy(false);
+  }
 }
+
+// ── Quick-pick chips (06-12-2026 — Standards #58) ──────────────
+// Storage key derived from LS_SECRET (§CONFIG, 21_app-shell.html) — per-tool
+// scoped automatically, never a second manually-set constant.
+const LS_RECENT_USERS = (typeof LS_SECRET === 'string')
+  ? LS_SECRET.replace(/_worker_secret$/, '_recent_users')
+  : 'login_recent_users';
+const MAX_RECENT_USERS = 2;
+
+function getRecentUsers() {
+  try {
+    const list = JSON.parse(localStorage.getItem(LS_RECENT_USERS) || '[]');
+    return list.filter(u => u && typeof u.username === 'string' && u.username).slice(0, MAX_RECENT_USERS);
+  } catch { return []; }
+}
+function saveRecentUser(username, displayName) {
+  let list = getRecentUsers().filter(u => u.username !== username);
+  list.unshift({ username, displayName });
+  list = list.slice(0, MAX_RECENT_USERS);
+  try { localStorage.setItem(LS_RECENT_USERS, JSON.stringify(list)); } catch {}
+}
+function renderQuickPick() {
+  const box = document.getElementById('quickPick');
+  const row = document.getElementById('quickPickRow');
+  const sel = document.getElementById('loginSelect');
+  // Standards #59: chips آخر موظفين دخلوا **وموجودين في القايمة المحمّلة** بس (موظف اتشال/اتوقّف مايظهرش)،
+  // ومخفية طول ما فيه موظف مختار (sel.value). وبتتعمل disabled أثناء الـ busy بدل ما تتخفي — وإلا
+  // اختفت للأبد بعد رفض حساب (renderLoginMode('employee') بتتنادى جوّه النداء وهو لسه busy).
+  const list = sel.value ? [] : getRecentUsers().filter(u => [...sel.options].some(o => o.value === u.username));
+  if (!list.length) { box.style.display = 'none'; row.innerHTML = ''; return; }
+  box.style.display = '';
+  row.innerHTML = list.map(u =>
+    `<button type="button" class="qp-chip"${isLoginBusy ? ' disabled' : ''} onclick="quickPickSelect('${esc(u.username)}')">👤 ${esc(u.displayName)}</button>`
+  ).join('');
+}
+function hideQuickPick() {
+  document.getElementById('quickPick').style.display = 'none';
+}
+function quickPickSelect(username) {
+  if (isLoginBusy) return;
+  const sel = document.getElementById('loginSelect');
+  if (![...sel.options].some(o => o.value === username)) return;
+  sel.value = username;
+  handleEmployeeChange();
+}
+
+// ── Busy state — disables keypad + select + quick-pick chips during async ops ───
+// ⚠️ قايمة الأزرار المقفولة محددة بالنص (Standards #59): الكيباد · القايمة · chips الاختيار السريع · زرار الدخول.
+// ⛔ زرار الإعدادات (#loginSettingsBtn) وزرار الرجوع (#loginSecondaryBtn) **مايتقفلوش** — النداء بياخد لحد ٩٠ ثانية
+//    (مهلة apiRequest)، وسر غلط/ناقص هو اللي ممكن يعلّقه، والإعدادات الطريق الوحيد لتصليحه.
 function setLoginBusy(active, text = '') {
   isLoginBusy = active;
   const primary = document.getElementById('loginPrimaryBtn');
+  const sel     = document.getElementById('loginSelect');
   document.querySelectorAll('#pinKeypad .pin-key').forEach(b => b.disabled = active);
-  document.getElementById('loginSelect').disabled = active || !isConfigured();
-  if (active) {
+  document.querySelectorAll('#quickPickRow .qp-chip').forEach(b => b.disabled = active);
+  // القايمة بتتفتح بس لو فيها موظفين (options > placeholder) — فشل التحميل يسيبها مقفولة
+  sel.disabled = active || !isConfigured() || sel.options.length <= 1;
+  if (active && text) {
     primary.dataset.prevText = primary.textContent;
-    primary.textContent      = text || primary.textContent;
+    primary.textContent      = text;
     primary.disabled         = true;
-  } else {
+  } else if (!active) {
     primary.textContent = primary.dataset.prevText || primary.textContent;
     delete primary.dataset.prevText;
     updatePrimaryLoginState();
   }
 }
+
+// ── PIN error — shake + red slots + auto-reset after 760ms ───
 async function presentLoginPinError(message) {
   playBeep('error');
   showLoginAlert(message);
@@ -2573,43 +2922,84 @@ async function presentLoginPinError(message) {
   slots.classList.remove('shake');
   pinDigits = []; renderPinSlots(); updatePrimaryLoginState();
 }
-function showLoginAlert(msg) { const a = document.getElementById('loginAlert'); a.textContent = msg; a.classList.add('visible'); }
-function clearLoginAlert()   { const a = document.getElementById('loginAlert'); a.textContent = ''; a.classList.remove('visible'); }
 
+function showLoginAlert(msg) {
+  const a = document.getElementById('loginAlert');
+  a.textContent = msg; a.classList.add('visible');
+}
+function clearLoginAlert() {
+  const a = document.getElementById('loginAlert');
+  a.textContent = ''; a.classList.remove('visible');
+}
+
+// ── Keyboard support ──────────────────────────────────────────
 document.addEventListener('keydown', e => {
-  const loginVisible = !document.getElementById('loginOverlay').classList.contains('hidden');
-  const settingsOpen = document.getElementById('settingsOverlay').classList.contains('open');
+  const loginVisible  = !document.getElementById('loginOverlay').classList.contains('hidden');
+  // ⚠️ العنصر اسمه settingsOverlay — 'settingsModal' غير موجود ويرمي استثناء
+  const settingsOpen  = document.getElementById('settingsOverlay').classList.contains('open');
   if (!loginVisible || settingsOpen || isLoginBusy) return;
-  if (/^\d$/.test(e.key))                       { e.preventDefault(); pressPinKey(e.key);   return; }
-  if (e.key === 'Backspace')                    { e.preventDefault(); pressPinKey('back');  return; }
+  if (/^\d$/.test(e.key))                       { e.preventDefault(); pressPinKey(e.key);  return; }
+  if (e.key === 'Backspace')                    { e.preventDefault(); pressPinKey('back'); return; }
   if (e.key === 'Delete' || e.key === 'Escape') { e.preventDefault(); pressPinKey('clear'); return; }
   if (e.key === 'Enter')                        { e.preventDefault(); handlePrimaryLoginAction(); }
 });
 
+// ── Finish login ──────────────────────────────────────────────
+// ⚠️ Customize: add tool-specific actions after the base behavior below
 async function finishLogin(username, displayName) {
   currentEmployee = { username, displayName };
+  saveRecentUser(username, displayName);   // Standards #58 — quick-pick chips
   document.getElementById('loginOverlay').classList.add('hidden');
-  document.getElementById('activeUserBtn').textContent = `👤 ${displayName}`;
+  hideLoginNotice();
+  idleStart();                       // §IDLE-JS — يبدأ عدّاد عدم النشاط
   showToast(`أهلاً ${displayName} 👋`, 'success');
   playBeep('success');
 
   // ── CUSTOMIZE: ما بعد الدخول ──
+  document.getElementById('activeUserBtn').textContent = `👤 ${displayName}`;
   const range = initDefaultMonth();
   state.range = { from: range.from, to: range.to };
   updateRangeMeta();
   await probeAndLoad();
 }
 
-async function doLogout() {
-  if (!confirm('تسجيل الخروج؟')) return;
-  if (currentEmployee) apiGet('log_logout', { username: currentEmployee.username }).catch(() => {});
+// ── Logout ────────────────────────────────────────────────────
+// ⚠️ الخروج اليدوي من غير أي تأكيد (confirm / showConfirm ممنوعين — Standards #52).
+// الضغط على اسم الموظف في الهيدر بيطلّع فورًا.
+// ⚠️ Customize: add tool-specific reset inside performLogout() (CUSTOMIZE block)
+function doLogout() {
+  // دفعة شغّالة (isUpdating / setUpdateLock) → ممنوع الخروج لحد ما تخلص. ده حارس مش تأكيد.
+  if (isIdleBlocked()) {
+    showToast('فيه دفعة بتتنفّذ دلوقتي — استنى لحد ما تخلص', 'warning');
+    return;
+  }
+  performLogout('manual');
+}
+
+// reason: 'manual' | 'idle' — نفس المسار للاتنين (وكمان لأي 401 من الـ Worker)
+function performLogout(reason) {
+  idleStop();
+
+  // Log logout event to D1
+  if (currentEmployee) {
+    apiGet('log_logout', { username: currentEmployee.username }).catch(() => {});
+  }
+
+  // Full state reset
   currentEmployee = null;
-  loginMode = 'employee'; pinDigits = []; pendingNewPin = ''; isLoginBusy = false;
+  loginMode       = 'employee';
+  pinDigits       = [];
+  pendingNewPin   = '';
+  isLoginBusy     = false;
   clearTimeout(autoLoginTimer);
+
+  // Reset UI
   const sel = document.getElementById('loginSelect');
   sel.value = '';
   document.getElementById('pinSlots').classList.remove('shake');
-  renderPinSlots(); renderLoginMode('employee'); clearLoginAlert();
+  renderPinSlots();
+  renderLoginMode('employee');
+  clearLoginAlert();
 
   // ── CUSTOMIZE: تصفير حالة الأداة ──
   state.orders = []; state.loaded = false; state.lastUpdated = null; state.source = null; state.chunks = [];
@@ -2620,6 +3010,83 @@ async function doLogout() {
   document.getElementById('activeUserBtn').textContent = '👤 —';
 
   document.getElementById('loginOverlay').classList.remove('hidden');
+  if (reason === 'idle') showLoginNotice('تم تسجيل خروج تلقائي لعدم النشاط');
+}
+
+function showLoginNotice(msg) {
+  const el = document.getElementById('loginNotice');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('visible');
+}
+function hideLoginNotice() {
+  document.getElementById('loginNotice')?.classList.remove('visible');
+}
+
+// ══════════════════════════════════════════════════════════════
+// §IDLE-JS — الخروج التلقائي لعدم النشاط (Standards #52)
+// القاعدة: 60 دقيقة لكل الأدوات من غير استثناء. التفاصيل: references/idle-logout.md
+// ══════════════════════════════════════════════════════════════
+const IDLE_TIMEOUT_MIN  = 60;     // ← ثابت موحّد — ممنوع تغييره لأداة بعينها
+const IDLE_WARN_SEC     = 60;     // التحذير قبل الخروج بدقيقة
+const IDLE_CHECK_MS     = 30000;  // فحص كل 30 ثانية (مقارنة وقت فعلي — مش setTimeout واحد طويل)
+const IDLE_THROTTLE_MS  = 10000;  // أقصى تكرار لتسجيل النشاط (السكانر بيبعت ضغطات متتالية)
+let   idleLastActivity  = Date.now();
+let   idleTicker        = null;
+let   idleFastTicker    = null;   // عدّ تنازلي كل ثانية طول ما البانر ظاهر
+
+// ← CUSTOMIZE: true طول ما فيه دفعة/عملية شغّالة (isUpdating / setUpdateLock)
+function isIdleBlocked() {
+  return typeof isUpdating !== 'undefined' && !!isUpdating;
+}
+
+function idleMark() {
+  const now = Date.now();
+  if (now - idleLastActivity < IDLE_THROTTLE_MS) return;
+  idleLastActivity = now;
+  idleHideWarn();
+}
+// أحداث حقيقية بس — mousemove ممنوع، والـ polling/network مابيعدّش نشاط
+['keydown', 'pointerdown', 'wheel', 'touchstart', 'scroll'].forEach(ev =>
+  document.addEventListener(ev, idleMark, { capture: true, passive: true })
+);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) idleTick(); });
+window.addEventListener('focus', idleTick);
+
+function idleStart() {
+  idleLastActivity = Date.now();
+  clearInterval(idleTicker);
+  idleTicker = setInterval(idleTick, IDLE_CHECK_MS);
+}
+function idleStop() {
+  clearInterval(idleTicker);
+  idleTicker = null;
+  idleHideWarn();
+}
+function idleStay() {                 // زرار "أنا موجود"
+  idleLastActivity = Date.now();
+  idleHideWarn();
+}
+function idleTick() {
+  if (!currentEmployee) return;
+  const limit = IDLE_TIMEOUT_MIN * 60000;
+  if (isIdleBlocked()) { idleLastActivity = Date.now(); idleHideWarn(); return; }
+  const idleMs = Date.now() - idleLastActivity;
+  if (idleMs >= limit) { performLogout('idle'); return; }
+  const remainMs = limit - idleMs;
+  if (remainMs <= IDLE_WARN_SEC * 1000) idleShowWarn(Math.ceil(remainMs / 1000));
+  else idleHideWarn();
+}
+function idleShowWarn(sec) {
+  document.getElementById('idleWarnText').textContent = `سيتم تسجيل الخروج لعدم النشاط بعد ${sec} ثانية`;
+  document.getElementById('idleWarnAsk').textContent  = `هل أنت موجود يا ${currentEmployee ? currentEmployee.displayName : ''}؟`;
+  document.getElementById('idleWarn').classList.add('visible');
+  if (!idleFastTicker) idleFastTicker = setInterval(idleTick, 1000);
+}
+function idleHideWarn() {
+  document.getElementById('idleWarn')?.classList.remove('visible');
+  clearInterval(idleFastTicker);
+  idleFastTicker = null;
 }
 
 function updateLoginSettingsBtn() {
@@ -2798,11 +3265,11 @@ const MONTH_BOX_FRESH_MINS    = 15;
 // 30-08-2026، بعد ما كان الترتيب عكس كده).
 let activeMonthYm = null;
 function computeMonthBoxes() {
-  const now = cairoNow();
+  const p = cairoParts(new Date());   // الشهر الحالي بالقاهرة — §CONFIG::time
   const floorYm = STORE_START_DATE.slice(0, 7);
   const boxes = [];
   for (let i = 0; i < 6; i++) {
-    const d  = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+    const d  = new Date(Date.UTC(+p.year, +p.month - 1 - i, 1));   // منتصف ليل UTC — حساب شهور بس
     const ym = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
     if (ym < floorYm) break;
     boxes.push(ym);
@@ -2867,7 +3334,7 @@ function initDefaultMonth() {
   const ym    = boxes[0] || null;   // أحدث شهر متاح (الأحدث أولاً في المصفوفة)
   activeMonthYm = ym;
   renderMonthBoxes();
-  const range = ym ? monthBoxRange(ym) : { from: STORE_START_DATE, to: cairoDateStr(cairoNow()) };
+  const range = ym ? monthBoxRange(ym) : { from: STORE_START_DATE, to: cairoDateStr() };
   document.getElementById('rangeDateFrom').value = range.from;
   document.getElementById('rangeDateTo').value   = range.to;
   return range;
@@ -2922,7 +3389,7 @@ document.addEventListener('click', () => {
 function ensureRangeYearOptions() {
   const sel = document.getElementById('monthSelectYear');
   if (!sel || sel.options.length) return; // idempotent
-  const y = cairoNow().getUTCFullYear();
+  const y = +cairoParts(new Date()).year;
   sel.innerHTML = '<option value="">السنة</option>'
     + [y, y-1, y-2].map(v => `<option value="${v}">${v}</option>`).join('')
     + '<option value="__other">سنة تانية...</option>';
@@ -2972,7 +3439,7 @@ function onMonthYearChange() {
 // تبعت from > to لشوبيفاي بصمت.
 function applyResolvedRangePreset(range) {
   if (range.to < STORE_START_DATE) {
-    showToast('الفترة دي كلها قبل بداية تشغيل المتجر (01-05-2026)', 'warn');
+    showToast('الفترة دي كلها قبل بداية تشغيل المتجر (01-05-2026)', 'warning');
     return false;
   }
   activeMonthYm = null;
@@ -2996,9 +3463,11 @@ function applySpecificMonth(year, month) {
   document.getElementById('rangePresetBtn').classList.remove('open');
 }
 
+// §13 — كل الحساب على نصوص YYYY-MM-DD (date-range-filter.md) — مفيش Date «مزاح» ولا getUTC* على الوقت الحالي
 function computePresetRange(preset) {
-  const now = cairoNow();
-  const today = cairoDateStr(now);
+  const p     = cairoParts(new Date());
+  const today = cairoDateStr();
+  const ym    = `${p.year}-${p.month}`;
   switch (preset) {
     case 'today':      return { from: today, to: today };
     case 'yesterday':  { const y = addDays(today, -1); return { from: y, to: y }; }
@@ -3006,22 +3475,14 @@ function computePresetRange(preset) {
     case 'last7':        return { from: addDays(today, -6),  to: today };
     case 'last30':       return { from: addDays(today, -29), to: today };
     case 'last90':       return { from: addDays(today, -89), to: today };
-    case 'thisMonth': {
-      const from = `${now.getUTCFullYear()}-${String(now.getUTCMonth()+1).padStart(2,'0')}-01`;
-      return { from, to: today };
-    }
-    case 'lastMonth': {
-      const firstThis = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-      const lastPrev  = new Date(firstThis); lastPrev.setUTCDate(0);
-      const firstPrev = new Date(Date.UTC(lastPrev.getUTCFullYear(), lastPrev.getUTCMonth(), 1));
-      return { from: cairoDateStr(firstPrev), to: cairoDateStr(lastPrev) };
-    }
+    case 'thisMonth':   return { from: `${ym}-01`, to: today };
+    case 'lastMonth': { const end = addDays(`${ym}-01`, -1); return { from: `${end.slice(0, 8)}01`, to: end }; }
     case 'thisQuarter': {
-      const q = Math.floor(now.getUTCMonth() / 3);
-      return { from: cairoDateStr(new Date(Date.UTC(now.getUTCFullYear(), q * 3, 1))), to: today };
+      const qm = Math.floor((+p.month - 1) / 3) * 3 + 1;
+      return { from: `${p.year}-${String(qm).padStart(2, '0')}-01`, to: today };
     }
-    case 'thisYear':    return { from: `${now.getUTCFullYear()}-01-01`, to: today };
-    case 'lastYear':  { const y = now.getUTCFullYear() - 1; return { from: `${y}-01-01`, to: `${y}-12-31` }; }
+    case 'thisYear':    return { from: `${p.year}-01-01`, to: today };
+    case 'lastYear':  { const y = +p.year - 1; return { from: `${y}-01-01`, to: `${y}-12-31` }; }
     default: return null;
   }
 }
@@ -3078,7 +3539,7 @@ function rangeDays() {
 // وهو كمان بيطابق قصّ الـ Worker (clampFrom) فالمفتاحين ما يفترقوش.
 function monthChunks(from, to) {
   const out = [];
-  const today = cairoDateStr(cairoNow());
+  const today = cairoDateStr();
   let y = Number(from.slice(0, 4)), m = Number(from.slice(5, 7));
   const endY = Number(to.slice(0, 4)), endM = Number(to.slice(5, 7));
   let guard = 0;
@@ -3104,9 +3565,9 @@ function monthChunks(from, to) {
 //
 // 🔴 **اليوم هنا يوم القاهرة، مش يوم UTC** (إصلاح v1.12.1). `createdAt` جاي من
 // شوبيفاي بـ `Z`، و`.slice(0, 10)` عليه بيدي **تاريخ UTC** — بينما:
-//   · حدود الفترة (`range.from/to`) متولّدة بـ `cairoDateStr(cairoNow())`،
+//   · حدود الفترة (`range.from/to`) متولّدة بـ `cairoDateStr()` (§13)،
 //   · وكل أعمدة التاريخ معروضة بتوقيت القاهرة (`formatDate`/`formatDateTime`/
-//     `formatDateForExport` كلهم `toCairo`)،
+//     `formatDateForExport` كلهم `cairoParts`)،
 //   · و**شوبيفاي نفسها** بتفلتر `created_at:` بتوقيت المتجر (`Africa/Cairo`) —
 //     متأكَّد بالقياس 01-09-2026: `shop.ianaTimezone = Africa/Cairo`، وفلتر يوم
 //     `2026-08-25` رجّع أوردرات من `2026-08-24T21:06Z` لحد `2026-08-25T20:59Z`.
@@ -3119,7 +3580,7 @@ function monthChunks(from, to) {
 // ⛔ **متستبدلهاش بـ `.slice(0, 10)` تاني** — ولا تنسخ الصيغة دي من
 // `monthly-chunk-loading.md` §3، هي نفسها اللي كانت غلط.
 function visibleRows(rows, range) {
-  const dayOf = iso => cairoDateStr(toCairo(iso));
+  const dayOf = iso => cairoDateStr(new Date(iso));   // §13 — اللحظة الحقيقية، مش تاريخ مزاح (التحويل مرتين بيرحّل أوردرات الليل لبكرة)
   return rows.filter(r => {
     if (!r.createdAt) return false;
     const d = dayOf(r.createdAt);
@@ -3560,6 +4021,67 @@ function destroyCharts() { Object.keys(charts).forEach(destroyChart); }
 // (انقطاع CDN مثلاً)، ممنوع ده يسقّط الشاشة كلها ويخفي مربعات ومربعات سليمة.
 // بنعرض رسالة مكان الرسم + بانر واحد فوق، والأرقام والجداول بتفضل شغالة عادي.
 function chartsAvailable() { return typeof Chart !== 'undefined'; }
+
+// ─── §CHART-JS::defaults — الخط واللون الافتراضيين لكل رسوم الأداة (Standards #37 · chart-axis-chips.md §2-أ) ───
+// الـ canvas بياخد نص مش CSS، فبنقرا التوكن مرة واحدة هنا. ⛔ بعد كده ممنوع
+// font.family أو color في أي ticks/legend/tooltip — أي تكرار = مصدر تاني بيتعتّق.
+if (chartsAvailable()) {
+  Chart.defaults.font.family = cssVar('--font-mono');
+  Chart.defaults.color       = cssVar('--text-secondary');
+}
+
+// ─── §CHART-JS::axisChips — ليبلات المحور الفئوي كـ HTML مش نص على كانفس (chart-axis-chips.md §3) ───
+// ⛔ ممنوع حل ضيق العرض بـ maxRotation أو بالقص — المجموعة بتتوسّع لحد ما الاسم يدخل،
+//    والسكرول الأفقي هو التمن المقبول. الأفقي (indexAxis:'y') chips مسموحة مش إلزامية (§7) — سايبينه نص.
+const CHIP = { size: 15, weight: 600, padX: 10, border: 3, gap: 8, minSlot: 74 };
+function chipSlotWidth(labels) {
+  const m = document.createElement('canvas').getContext('2d');
+  m.font = `${CHIP.weight} ${CHIP.size}px ${cssVar('--font-mono') || 'sans-serif'}`;
+  const widest = Math.max(0, ...labels.map(l => m.measureText(String(l)).width));
+  return Math.max(CHIP.minSlot, Math.ceil(widest + (CHIP.padX + CHIP.border) * 2 + CHIP.gap));
+}
+function chartWidthFor(labels, scrollerEl, yAxisSpace = 52) {
+  return Math.max((scrollerEl && scrollerEl.clientWidth) || 900,
+                  labels.length * chipSlotWidth(labels) + yAxisSpace);
+}
+// RTL: الإزاحة من اليمين = العرض الكلي − مركز المجموعة − نص عرض الـ chip
+function renderAxisChips(chart, labels, rowEl) {
+  if (!rowEl || !chart.chartArea) return;
+  rowEl.innerHTML = '';
+  const area = chart.chartArea, x = chart.scales.x;
+  const w = Math.max(24, (area.right - area.left) / labels.length - CHIP.gap);
+  labels.forEach((label, i) => {
+    const cx = x.getPixelForTick(i);
+    const el = document.createElement('div');
+    el.className = 'axis-chip';
+    el.textContent = label;
+    el.title = label;
+    el.style.top   = (area.bottom + 12) + 'px';
+    el.style.right = (chart.width - cx - w / 2) + 'px';
+    el.style.width = w + 'px';
+    rowEl.appendChild(el);
+  });
+}
+// الكانفس جوّه scroller/plot/chiprow — بيرجّع { canvas, width, height, rowId }
+function chipCanvasIn(boxId, canvasId, labels) {
+  const box = document.getElementById(boxId);
+  if (!box) return null;
+  box.innerHTML = `<div class="chart-scroller"><div class="chart-plot"><canvas id="${canvasId}"></canvas>`
+                + `<div class="chart-chiprow" id="${canvasId}Chips"></div></div></div>`;
+  const scroller = box.firstElementChild, plot = scroller.firstElementChild;
+  const width  = chartWidthFor(labels, scroller);
+  const height = box.clientHeight || 290;
+  plot.style.width = width + 'px';
+  const canvas = document.getElementById(canvasId);
+  canvas.style.width = width + 'px';
+  return { canvas, width, height, rowId: `${canvasId}Chips` };
+}
+// العرض بيتحسب من الحاوية — يتعاد على resize النافذة (§4 بند ٦)
+let axisChipsResizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(axisChipsResizeTimer);
+  axisChipsResizeTimer = setTimeout(() => { if (currentTab === 'regions' && state.loaded) renderRegionsTab(); }, 160);
+});
 // صندوق كل رسم له id ثابت — الاعتماد على parentElement بينكسر بعد ما نكتب
 // رسالة مكان الكانفس (الكانفس بيبقى مش موجود فمفيش parent نرجع له).
 function boxMsg(boxId, msg) {
@@ -3585,8 +4107,8 @@ function donutValueLabelsPlugin() {
       const total = data.reduce((a, v) => a + (v || 0), 0) || 1;
       const ctx = chart.ctx;
       ctx.save();
-      ctx.font = "700 11px 'Noto Sans Arabic', sans-serif";
-      ctx.fillStyle = '#ffffff';
+      ctx.font = `700 11px ${cssVar('--font-mono')}`;   // التوكن مش الاسم (Standards #37)
+      ctx.fillStyle = cssVar('--on-accent');
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       meta.data.forEach((arc, i) => {
         const pct = (data[i] / total) * 100;
@@ -4168,7 +4690,7 @@ function renderRegionsTab() {
   charts.zone = new Chart(canvasIn('boxZone', 'chartZone'), {
     type: 'doughnut',
     data: { labels: zAgg.map(a => zoneLabel(a.name)), datasets: [{ data: zAgg.map(a => a.total),
-      backgroundColor: zColors, borderWidth: 2, borderColor: '#fff' }] },
+      backgroundColor: zColors, borderWidth: 2, borderColor: cssVar('--surface') }] },
     options: {
       responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false },
@@ -4182,10 +4704,13 @@ function renderRegionsTab() {
   // عليه سقف ١٥ — وده سقف **قراءة** (٢٧ عمود مكدّس بيبقى غير مقروء)، مش تقصٍ
   // في البيانات، والرقم مكتوب في عنوان الرسم صراحةً.
   const pAgg = [...aggregateBy(rows, r => r.province)].sort((a, b) => b.total - a.total).slice(0, 15);
-  charts.provinceDist = new Chart(canvasIn('boxProvinceDist', 'chartProvinceDist'), {
+  const pLabels = pAgg.map(a => a.name);
+  const pPlot = chipCanvasIn('boxProvinceDist', 'chartProvinceDist', pLabels);
+  charts.provinceDist = new Chart(pPlot.canvas, {
     type: 'bar',
+    plugins: [{ id: 'axisChips', afterDraw: c => renderAxisChips(c, pLabels, document.getElementById(pPlot.rowId)) }],
     data: {
-      labels: pAgg.map(a => a.name),
+      labels: pLabels,
       datasets: [
         { label: 'تسليمات',           data: pAgg.map(a => a.delivered), backgroundColor: cssVar('--green'), borderRadius: 4 },
         { label: 'لسه في الطريق',      data: pAgg.map(a => a.inflight),  backgroundColor: cssVar('--purple'), borderRadius: 4 },
@@ -4193,12 +4718,14 @@ function renderRegionsTab() {
       ],
     },
     options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { position: 'bottom', labels: { font: { family: "'Noto Sans Arabic'", size: 11 }, boxWidth: 12 } } },
-      scales: { x: { stacked: true, ticks: { font: { family: "'Noto Sans Arabic'", size: 10 } } },
-                y: { stacked: true, beginAtZero: true, ticks: { font: { family: "'Noto Sans Arabic'" } } } },
+      responsive: false, maintainAspectRatio: false,
+      layout: { padding: { top: 10, bottom: CHIP.size + 32 } },   // مكان صف الـ chips
+      plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, boxWidth: 12 } } },
+      scales: { x: { stacked: true, grid: { display: false }, ticks: { display: false } },   // الليبلات بقت chips
+                y: { stacked: true, beginAtZero: true } },
     },
   });
+  charts.provinceDist.resize(pPlot.width, pPlot.height);
 
   const rAgg = [...pAgg].sort((a, b) => (b.deliverRate ?? -1) - (a.deliverRate ?? -1));
   charts.provinceRate = new Chart(canvasIn('boxProvinceRate', 'chartProvinceRate'), {
@@ -4212,8 +4739,8 @@ function renderRegionsTab() {
     options: {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.parsed.x}%` } } },
-      scales: { x: { beginAtZero: true, max: 100, ticks: { font: { family: "'Noto Sans Arabic'" }, callback: v => v + '%' } },
-                y: { ticks: { font: { family: "'Noto Sans Arabic'", size: 10.5 } } } },
+      scales: { x: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } },
+                y: {} },
     },
   });
 }
@@ -4428,8 +4955,8 @@ function renderReturnsTab() {
       options: {
         indexAxis: 'y', responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
-        scales: { x: { beginAtZero: true, ticks: { font: { family: "'Noto Sans Arabic'" } } },
-                  y: { ticks: { font: { family: "'Noto Sans Arabic'", size: 10.5 } } } },
+        scales: { x: { beginAtZero: true },
+                  y: {} },
       },
     });
   };
@@ -4843,10 +5370,10 @@ function goOrdersPage(dir) {
 
 // ─── §ORDERS-JS::exportOrdersXLSX — ExcelJS، وبيصدّر اللي معروض بفلاتره ───
 async function exportOrdersXLSX() {
-  if (!state.loaded) { showToast('مفيش بيانات محمّلة', 'error'); return; }
+  if (!state.loaded) { showToast('مفيش بيانات محمّلة', 'warning'); return; }
   if (typeof ExcelJS === 'undefined') { showToast('مكتبة التصدير (ExcelJS) ما حمّلتش — اعمل Refresh للصفحة', 'error', 6000); return; }
   const rows = applySort(filteredOrders);
-  if (!rows.length) { showToast('مفيش صفوف للتصدير', 'error'); return; }
+  if (!rows.length) { showToast('مفيش صفوف للتصدير', 'warning'); return; }
   try {
     const wb = new ExcelJS.Workbook();
     const ws = wb.addWorksheet('الأوردرات', { views: [{ rightToLeft: true, state: 'frozen', ySplit: 2 }] });
@@ -5191,10 +5718,10 @@ function goPrepPage(dir) {
 }
 
 async function exportPrepXLSX() {
-  if (!state.loaded) { showToast('مفيش بيانات محمّلة', 'error'); return; }
+  if (!state.loaded) { showToast('مفيش بيانات محمّلة', 'warning'); return; }
   if (typeof ExcelJS === 'undefined') { showToast('مكتبة التصدير (ExcelJS) ما حمّلتش — اعمل Refresh للصفحة', 'error', 6000); return; }
   const rows = applySortPrep(filteredPrep);
-  if (!rows.length) { showToast('مفيش صفوف للتصدير', 'error'); return; }
+  if (!rows.length) { showToast('مفيش صفوف للتصدير', 'warning'); return; }
   try {
     const wb = new ExcelJS.Workbook();
     const ws = wb.addWorksheet('تحت التجهيز', { views: [{ rightToLeft: true, state: 'frozen', ySplit: 2 }] });
@@ -5531,10 +6058,10 @@ function goShippedPage(dir) {
 }
 
 async function exportShippedXLSX() {
-  if (!state.loaded) { showToast('مفيش بيانات محمّلة', 'error'); return; }
+  if (!state.loaded) { showToast('مفيش بيانات محمّلة', 'warning'); return; }
   if (typeof ExcelJS === 'undefined') { showToast('مكتبة التصدير (ExcelJS) ما حمّلتش — اعمل Refresh للصفحة', 'error', 6000); return; }
   const rows = applySortShipped(filteredShipped);
-  if (!rows.length) { showToast('مفيش صفوف للتصدير', 'error'); return; }
+  if (!rows.length) { showToast('مفيش صفوف للتصدير', 'warning'); return; }
   try {
     const wb = new ExcelJS.Workbook();
     const ws = wb.addWorksheet('خرج للشحن', { views: [{ rightToLeft: true, state: 'frozen', ySplit: 2 }] });
